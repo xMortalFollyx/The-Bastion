@@ -96,6 +96,7 @@ DROPNAUTS and its name belong to KAL Foundry. This is an unofficial fan mod, not
 - `tools/voices/heroic.py`: the voice treatment. It needs the game's own recordings, which are not included.
 - `tools/voices/spatha.py`: makes the sword sounds.
 - `tools/figures/figures.js`: draws the full figures and guns in the recruit window.
+- `tools/film/`: working scripts for the trailer, "The Bastion Holds".
 - `tools/release.py`: numbers a new update.
 - `tools/pack.py`: zips the mod with the version in the file name.
 - `tools/steam/picture.py`: makes the Steam picture, `thebastion.mod/preview.png`.
