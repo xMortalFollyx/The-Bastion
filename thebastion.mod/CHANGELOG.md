@@ -2,6 +2,10 @@
 
 Newest first. The version is also shown on the title screen, under the logo.
 
+## Update 11: version 1.6.2 (2026-12-22)
+
+- The Kite's 30 mm cannons hang under her bow and point down at the ground. She stands taller on her skids to make room for them.
+
 ## Update 10: version 1.6.1 (2026-12-22)
 
 - The Kite carries two 30 mm cannons on her bow, and her shots and muzzle flashes come from their barrels. Damage is unchanged.

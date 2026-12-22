@@ -34,7 +34,7 @@ equipment, classes, health and prices are the base game's own.
 - **Citizens wear robes:** white tunics and gowns with gold hems and coloured cloaks. Friendly patrols, guards and rescued
   aircrew wear the hoplites' armour with their own guns.
 - **The Kite is a trireme:** timber hull, bronze ram, painted eyes, white sail and three banks of oars that row in flight. Two
-  30 mm cannons fire from the bow and three jets burn at the stern.
+  30 mm cannons hang under the bow and three jets burn at the stern.
 - **Drop pods** are giant Spartan helmets; supply and escape pods match. The colony ambulance is a hooded wagon.
 - **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo. The Kestrel's pilot and the strike pilots are Spartans too, over a helmet radio.
 - **Music:** 16 original pieces and 6 short cues for lyre, aulos, war horns, men's choir, war drums and shields, in Greek

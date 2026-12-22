@@ -1,16 +1,17 @@
 // The Kite, the strike fighter, as a trireme: varnished timber over a black keel, a bronze ram, blue eyes at the bow, a scrolled
 // stem, shields along the rail, three banks of black-bladed oars that row in flight, and a white brailed sail. Same length and
-// width as the game's fighter, so its guns, bombs and landing spot still line up. Two 30 mm cannons stand on the bow and three
+// width as the game's fighter, so its guns, bombs and landing spot still line up. Two 30 mm cannons hang under the bow and three
 // jets drive her from the stern; both are looks, and performance is unchanged.
 import { crewShip, emblem, loft, oarMatrix, shape } from './kestrel.js';
 
-const HALF = Math.PI / 2, G = .42;                 // G: how high the keel rides over its skids
+const HALF = Math.PI / 2, G = .80;                 // G: how high the keel rides over its skids
 const REACH = [2.35, 2.95, 3.45], SLOPE = [.20, .28, .36], SHIP = [2.15, 2.7, 3.15], OARS = [];
 for (const s of [-1, 1]) for (let bank = 0; bank < 3; bank++) for (let i = 0; i < 8; i++)
   OARS.push({ s, bank, i, x: -3.7 + i * .78 + bank * .24, y: G + .62 + bank * .29, z: s * (.88 + bank * .06) });
 
 // The cannons' muzzles and the jets' mouths (x forward, y up, z across), and how big each jet is
-const MUZZLES = [-1, 1].map(s => [6.72, G + 2.02, s * .46]);
+const TILT = .14, PIVOT = [3.40, G - .17], AIM = (x, y) => { const a = x - PIVOT[0], b = y - PIVOT[1], c = Math.cos(TILT), q = Math.sin(TILT); return [PIVOT[0] + a * c + b * q, PIVOT[1] + b * c - a * q]; };
+const MUZZLES = [-1, 1].map(s => [...AIM(6.40, PIVOT[1]), s * .43]);
 const JETS = [[-6.02, G + 1.16, -1.44, 1], [-6.02, G + 1.16, 1.44, 1], [-6.42, G + .98, 0, .8]];
 
 function paints(P, art) {
@@ -39,17 +40,19 @@ function shield(P, T, x, y, z, s, n) { // hung on the rail, leaning out a little
   const ink = n % 3 === 2 ? T.red : T.gold; if (n % 2) P.cyl(ink, .06, .12, x, y, z, { rx: HALF, center: true, seg: 8 }); else for (const k of [-1, 1]) P.box(ink, .045, .22, .03, x + k * .05, y - .01, z + s * .045, { center: true, rz: k * .42 });
 }
 
-// A 30 mm autocannon on a pedestal: breech, drum, feed, a sleeved barrel with cooling holes and a slotted muzzle brake
+// A 30 mm autocannon slung under the keel and aimed down at the ground: breech, drum, feed, a sleeved barrel with cooling holes and a slotted muzzle brake
 function cannon(P, T, s) {
-  const z = s * .46, y = G + 2.02, along = { rz: HALF, center: true };
-  P.cyl(T.gold, .20, .07, 3.72, G + 1.67, z, { seg: 12 }); P.cyl(T.steel, .10, .22, 3.72, G + 1.72, z, { seg: 10 });
-  for (const k of [-1, 1]) P.box(T.black, .30, .26, .04, 3.72, y - .02, z + k * .16, { center: true });
-  P.box(T.black, 1.10, .26, .24, 3.55, y, z, { center: true }); P.box(T.steel, .70, .06, .16, 3.60, y + .15, z, { center: true }); P.box(T.gold, .05, .29, .27, 4.10, y, z, { center: true }); P.box(T.gold, .05, .29, .27, 3.02, y, z, { center: true });
-  P.cyl(T.red, .17, .20, 3.30, y - .02, z + s * .24, { rx: HALF, center: true, seg: 12 }); P.cyl(T.gold, .10, .22, 3.30, y - .02, z + s * .24, { rx: HALF, center: true, seg: 10 });
-  P.pipe(T.gold, [[3.34, y + .14, z + s * .24], [3.48, y + .22, z + s * .14], [3.62, y + .13, z + s * .04]], .045, { radial: 5, seg: 5 });
-  P.cyl(T.steel, .105, 1.05, 4.62, y, z, { ...along, seg: 10 }); for (let i = 0; i < 5; i++) for (const k of [-1, 1]) P.box(T.black, .10, .05, .03, 4.26 + i * .18, y, z + k * .10, { center: true });
-  P.cyl(T.gold, .125, .07, 5.14, y, z, { ...along, seg: 10 }); P.cyl(T.black, .062, 1.35, 5.75, y, z, { ...along, seg: 9 });
-  P.cyl(T.steel, .105, .30, 6.52, y, z, { ...along, seg: 10 }); for (const x of [6.45, 6.57]) P.box(T.black, .05, .05, .23, x, y, z, { center: true }); P.cyl(T.black, .05, .02, 6.675, y, z, { ...along, seg: 8 });
+  const z = s * .43, y = PIVOT[1], first = P.parts.length, along = { rz: HALF, center: true };
+  for (const k of [-1, 1]) P.box(T.black, .30, .26, .04, 3.4, y - .02, z + k * .16, { center: true });
+  P.box(T.black, 1.10, .26, .24, 3.23, y, z, { center: true }); P.box(T.steel, .70, .06, .16, 3.28, y + .15, z, { center: true }); P.box(T.gold, .05, .29, .27, 3.78, y, z, { center: true }); P.box(T.gold, .05, .29, .27, 2.7, y, z, { center: true });
+  P.cyl(T.red, .17, .20, 2.98, y - .02, z + s * .24, { rx: HALF, center: true, seg: 12 }); P.cyl(T.gold, .10, .22, 2.98, y - .02, z + s * .24, { rx: HALF, center: true, seg: 10 });
+  P.pipe(T.gold, [[3.02, y + .14, z + s * .24], [3.16, y + .22, z + s * .14], [3.3, y + .13, z + s * .04]], .045, { radial: 5, seg: 5 });
+  P.cyl(T.steel, .105, 1.05, 4.3, y, z, { ...along, seg: 10 }); for (let i = 0; i < 5; i++) for (const k of [-1, 1]) P.box(T.black, .10, .05, .03, 3.94 + i * .18, y, z + k * .10, { center: true });
+  P.cyl(T.gold, .125, .07, 4.82, y, z, { ...along, seg: 10 }); P.cyl(T.black, .062, 1.35, 5.43, y, z, { ...along, seg: 9 });
+  P.cyl(T.steel, .105, .30, 6.2, y, z, { ...along, seg: 10 }); for (const x of [6.13, 6.25]) P.box(T.black, .05, .05, .23, x, y, z, { center: true }); P.cyl(T.black, .05, .02, 6.355, y, z, { ...along, seg: 8 });
+  for (const part of P.parts.slice(first)) shape(part, (px, py, pz) => [...AIM(px, py), pz]);
+  // What holds it: a bronze ring under the hull and a trunnion
+  P.cyl(T.gold, .20, .08, PIVOT[0], G - .02, z * .8, { seg: 12 }); P.cyl(T.steel, .11, .20, PIVOT[0], G - .16, z, { seg: 10 }); P.cyl(T.gold, .07, .46, PIVOT[0], y, z, { rx: HALF, center: true, seg: 9 });
 }
 // A jet engine: bronze-lipped intake, banded casing on a pylon, black petals and a burning throat
 function jet(P, T, [x, y, z, k]) {
