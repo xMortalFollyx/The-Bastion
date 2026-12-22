@@ -1,0 +1,33 @@
+{
+ "//": "The spatha a Dropnaut draws once the magazines run out. spatha.js hands it out; nobody can buy or loot it.",
+ "table": "WDEF",
+ "add": {
+  "thebastion.mod:spathaBlade": {
+   "cls": "melee",
+   "prop": "thebastion.mod:spatha",
+   "eff": 2.1,
+   "range": 2.1,
+   "dmg": 80,
+   "matDmg": 16,
+   "ap": 4,
+   "acc": 0.92,
+   "modes": [
+    "single"
+   ],
+   "mode": "single",
+   "rof": 0.75,
+   "cdSingle": 0.75,
+   "gap": 0.8,
+   "burstN": 1,
+   "autoN": [
+    1,
+    1
+   ],
+   "recoil": 0,
+   "recover": 3,
+   "supp": 0.15,
+   "suppR": 0,
+   "pen": 0
+  }
+ }
+}

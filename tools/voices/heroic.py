@@ -54,4 +54,7 @@ def one(job):
 if __name__ == '__main__':
     jobs = [(k, e) for k, e in json.loads((SRC / 'manifest.json').read_text()).items() if e.get('file', '').split('/')[0] in CAST]
     with ThreadPoolExecutor(4) as ex: done = dict(ex.map(one, jobs))
+    # "Going to sidearm!" no longer fits a soldier drawing a sword, so the engaging line stands in for it.
+    for k in done:
+        if k.endswith('_dry_1'): done[k] = {**done[k.replace('dry_1', 'engage_1')]}
     (OUT / 'manifest.json').write_text(json.dumps(done, indent=1) + '\n'); print(len(done), 'lines')

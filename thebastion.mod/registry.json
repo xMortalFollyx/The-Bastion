@@ -1,0 +1,112 @@
+{
+ "assets": [
+  {
+   "id": "thebastion.mod:spatha",
+   "name": "Plasma-edged spatha",
+   "description": "Plasma-edged spatha",
+   "bbox": [
+    0.94,
+    0.15,
+    0.07
+   ],
+   "worlds": [
+    "units-friendly"
+   ],
+   "source": "module",
+   "placeholder": false
+  },
+  {
+   "id": "thebastion.mod:spathaGold",
+   "name": "Leader's spatha",
+   "description": "Leader's spatha",
+   "bbox": [
+    0.94,
+    0.15,
+    0.07
+   ],
+   "worlds": [
+    "units-friendly"
+   ],
+   "source": "module",
+   "placeholder": false
+  },
+  {
+   "id": "thebastion.mod:scabbard",
+   "name": "Spatha scabbard",
+   "description": "Spatha scabbard",
+   "bbox": [
+    0.72,
+    0.09,
+    0.05
+   ],
+   "worlds": [
+    "units-friendly"
+   ],
+   "source": "module",
+   "placeholder": false
+  },
+  {
+   "id": "thebastion.mod:scabbardGold",
+   "name": "Leader's scabbard",
+   "description": "Leader's scabbard",
+   "bbox": [
+    0.72,
+    0.09,
+    0.05
+   ],
+   "worlds": [
+    "units-friendly"
+   ],
+   "source": "module",
+   "placeholder": false
+  },
+  {
+   "id": "thebastion.mod:kestrelHull",
+   "name": "Bastion bireme",
+   "description": "Bastion bireme",
+   "bbox": [
+    14.4,
+    6.4,
+    9
+   ],
+   "worlds": [
+    "units-friendly",
+    "space"
+   ],
+   "source": "module",
+   "placeholder": false
+  },
+  {
+   "id": "thebastion.mod:kestrelRamp",
+   "name": "Bastion bireme ramp",
+   "description": "Bastion bireme ramp",
+   "bbox": [
+    3,
+    0.2,
+    2.8
+   ],
+   "worlds": [
+    "units-friendly",
+    "space"
+   ],
+   "source": "module",
+   "placeholder": false
+  },
+  {
+   "id": "thebastion.mod:kestrelWreck",
+   "name": "Bastion bireme wreck",
+   "description": "Bastion bireme wreck",
+   "bbox": [
+    14.4,
+    4.6,
+    9
+   ],
+   "worlds": [
+    "units-friendly",
+    "space"
+   ],
+   "source": "module",
+   "placeholder": false
+  }
+ ]
+}

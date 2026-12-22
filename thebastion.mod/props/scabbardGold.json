@@ -1,0 +1,107 @@
+{
+ "id": "thebastion.mod:scabbardGold",
+ "name": "Leader's scabbard",
+ "origin": [
+  0,
+  0
+ ],
+ "tiles": {
+  "case": {
+   "color": "#1a1d24",
+   "mat": "metal"
+  },
+  "trim": {
+   "color": "#d9a233",
+   "mat": "metal"
+  },
+  "glow": {
+   "color": "#7cd2ff",
+   "mat": "painted"
+  }
+ },
+ "parts": [
+  {
+   "op": "box",
+   "tile": "case",
+   "w": 0.7,
+   "h": 0.066,
+   "d": 0.034,
+   "x": 0.455,
+   "y": 0.045,
+   "z": 0,
+   "center": true
+  },
+  {
+   "op": "box",
+   "tile": "trim",
+   "w": 0.04,
+   "h": 0.078,
+   "d": 0.044,
+   "x": 0.125,
+   "y": 0.045,
+   "z": 0,
+   "center": true
+  },
+  {
+   "op": "box",
+   "tile": "trim",
+   "w": 0.026,
+   "h": 0.074,
+   "d": 0.04,
+   "x": 0.42,
+   "y": 0.045,
+   "z": 0,
+   "center": true
+  },
+  {
+   "op": "box",
+   "tile": "trim",
+   "w": 0.06,
+   "h": 0.072,
+   "d": 0.04,
+   "x": 0.79,
+   "y": 0.045,
+   "z": 0,
+   "center": true
+  },
+  {
+   "op": "box",
+   "tile": "glow",
+   "w": 0.24,
+   "h": 0.01,
+   "d": 0.037,
+   "x": 0.27,
+   "y": 0.045,
+   "z": 0,
+   "center": true
+  },
+  {
+   "op": "box",
+   "tile": "glow",
+   "w": 0.3,
+   "h": 0.01,
+   "d": 0.037,
+   "x": 0.6,
+   "y": 0.045,
+   "z": 0,
+   "center": true
+  }
+ ],
+ "hand": {
+  "grip": [
+   0,
+   0.045,
+   0
+  ],
+  "fore": [
+   0.05,
+   0.045,
+   0
+  ],
+  "muzzle": [
+   0.8,
+   0.045,
+   0
+  ]
+ }
+}

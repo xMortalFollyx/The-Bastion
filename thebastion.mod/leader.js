@@ -1,5 +1,6 @@
 // Armour by person. The game deals squad outfits out at random, so this checks every Dropnaut: Drop Leaders always wear
-// their own suit, everyone else the Bastion helmet, and male and female each have their own cut.
+// their own suit, everyone else in the squad the Bastion helmet, and male and female each have their own cut. People who
+// only look like Dropnauts, such as friendly patrols, keep the game's own armour.
 import { isFemale, leaderStyle } from './people.js';
 
 // Arms only move once the game's combat module has loaded. A body built before that has its arms fixed in one
@@ -33,13 +34,15 @@ function thaw(game, world) {
 }
 
 // The module that builds soldiers. Its file name changes with each game update.
-async function soldiers() {
+async function bootUrl() {
   const urls = [...document.querySelectorAll('script[type="module"][src],link[rel="modulepreload"]')].map(e => e.src || e.href)
     .concat(performance.getEntriesByType('resource').map(e => e.name));
-  const boot = urls.find(u => /\/assets\/boot-[\w-]+\.js(\?|$)/.test(u));
+  return urls.find(u => /\/assets\/boot-[\w-]+\.js(\?|$)/.test(u)) || null;
+}
+async function soldiers() {
+  const boot = await bootUrl();
   if (!boot) return null;
-  const parts = Object.values(await import(boot));
-  return parts.find(p => p && typeof p === 'object' && typeof p.setBody === 'function' && typeof p.lookFor === 'function') || null;
+  return Object.values(await import(boot)).find(p => p && typeof p === 'object' && typeof p.setBody === 'function' && typeof p.lookFor === 'function') || null;
 }
 
 export async function bastionArmour(api) {
@@ -51,25 +54,30 @@ export async function bastionArmour(api) {
   const { outfits } = await (await fetch(api.url + 'leader.json')).json();
   api.patchTable({ table: 'OUTFITS', add: outfits });
 
-  const suitFor = u => api.id + ':' + (u.role === 'leader'
-    ? 'leader_' + leaderStyle(u) : isFemale(u) ? 'trooperF' : 'trooper');
+  // The game deals one of the squad's outfits to anybody who looks like a Dropnaut, by a sum over their features. Put the
+  // Bastion suits where that sum never lands by chance, and leave its normal range empty, which means the game's own
+  // armour. Only a head number set below reaches a suit, and a helmet hides that number.
+  const rows = Object.entries(api.getTable('OUTFITS')).filter(([, row]) => row.squad?.includes('dropnaut')).map(([key]) => key);
+  const dealt = Object.values(await import(await bootUrl())).find(v => v && typeof v === 'object' && Array.isArray(v.dropnaut) &&
+    v.dropnaut.length === rows.length && v.dropnaut.every(o => o?.G));
+  if (!dealt) return api.warn('armour: this version of the game is not supported yet');
+  const FIRST = 20, heads = {}, others = [], deck = new Array(7 * (FIRST + rows.length + 1)).fill(null);
+  rows.forEach((key, i) => {
+    if (!key.startsWith(api.id + ':')) return others.push(dealt.dropnaut[i]);
+    heads[key] = FIRST + i;
+    deck[7 * (FIRST + i)] = dealt.dropnaut[i];
+  });
+  if (others.length) for (let i = 0; i < 7 * FIRST; i++) deck[i] = others[i % others.length];
+  dealt.dropnaut = deck;
 
-  // The game picks from the squad's outfits with this sum over a soldier's features.
-  const pick = (l, n) => (l.skin + l.hair * 3 + l.cloth * 5 + l.head * 7 + l.tint) % n;
+  const suitFor = u => api.id + ':' + (u.role === 'leader' ? 'leader_' + leaderStyle(u) : isFemale(u) ? 'trooperF' : 'trooper');
   function dress(u, world) {
     const l = u?.look;
     if (!l || l.kind !== 'dropnaut' || u.side !== 'friendly') return;
-    const rows = Object.entries(api.getTable('OUTFITS')).filter(([, row]) => row.squad?.includes('dropnaut')).map(([key]) => key);
-    const want = rows.indexOf(suitFor(u));
-    if (want < 0 || pick(l, rows.length) === want) return;
-    // Hair and eye tint never show under a helmet, so change those until the sum fits.
-    for (let i = 0; i < 25; i++) {
-      const next = { ...l, tint: i % 5, hair: Math.floor(i / 5) };
-      if (pick(next, rows.length) !== want) continue;
-      u.look = next;
-      if (u.body && u.mesh) rebuild(game, u, world);
-      return;
-    }
+    const head = heads[suitFor(u)];
+    if (!head || l.head === head) return;
+    u.look = { ...l, skin: 0, hair: 0, cloth: 0, tint: 0, head };
+    if (u.body && u.mesh) rebuild(game, u, world);
   }
 
   let current = null;

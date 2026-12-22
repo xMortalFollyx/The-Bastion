@@ -1,10 +1,12 @@
 # The Bastion - A DROPNAUTS mod
 
-Your Dropnauts become spacefaring Spartans. Looks and sound only: weapons, equipment, classes, health and balance are the
-base game's own.
+Your Dropnauts become spacefaring Spartans, and fight like them: out of ammunition, they draw a sword and charge. Guns,
+equipment, classes, health and prices are the base game's own.
 
 ![Title screen](docs/title.jpg)
 ![Squad in game](docs/squad.jpg)
+![The Kestrel as a bireme](docs/kestrel.jpg)
+![The spatha](docs/spatha.jpg)
 ![Drop Leaders](docs/leaders-1.jpg)
 ![Drop Leaders](docs/leaders-2.jpg)
 
@@ -14,6 +16,11 @@ base game's own.
 - **Named leaders:** everyone who leads a drop takes a leader's name, and each name has its own armour and portrait.
 - **Female leaders:** Saturocat, in pink and gold with armoured cat ears.
 - **Spartan Leaders:** male or female, in polished steel and crimson. Any leader without a name on the list is one.
+- **Spatha:** every Dropnaut carries a powered spatha at the hip. When the magazines run dry they draw it, where the game
+  would have them draw a pistol, and charge any enemy within 24 metres. Leaders carry a gold one. With ammunition again,
+  they go back to their gun. Your own orders come first, and nobody charges on hold fire.
+- **The Kestrel is a bireme:** black hull, bronze ram, shields along the rail and the Bastion helmet on sail, deck and
+  doors. Two banks of glowing oars row through the sky, and are pulled in when it lands. Its performance is unchanged.
 - **Title screen:** the leaders on guard under the Bastion emblem, with drop pods coming down. It is marked "A DROPNAUTS
   MOD" in honour of KAL Foundry's game. Every button works and sits in the same place in the list.
 - **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo.
@@ -33,14 +40,16 @@ base game's own.
 | Saturocat | gold, cat ears | pink | white and pink |
 | Spartan Leader | steel, gold laurel | crimson | crimson |
 
-Ground Forces, colonists, enemies and vehicles keep their normal look.
+Friendly patrols, Ground Forces, colonists, enemies and other vehicles keep the base game's look, and their pistols.
+
+In co-op, everyone should have the same version of the mod, because the spatha changes combat.
 
 ## Install
 
 1. Put the `thebastion.mod` folder in the mods folder (Main menu > Mods > Open mods folder). Keep that exact folder
    name: the game does not load the mod from a folder called anything else.
 2. Turn off DropKnights and Imperial Dominion. They change the same things.
-3. Turn on The Bastion and allow Run code. Leader armour, female armour, title screen, portraits, names and music timing need it.
+3. Turn on The Bastion and allow Run code. Nearly everything in the mod needs it.
 4. Press Reload mods.
 
 Leader names appear in campaigns started with this mod. In an older save, leaders keep their names and wear the
@@ -73,4 +82,5 @@ DROPNAUTS and its name belong to KAL Foundry. This is an unofficial fan mod, not
 - `tools/music/`: the band and the songs, written as Python.
 - `tools/title/`: working scripts for the title screen pictures.
 - `tools/voices/heroic.py`: the voice treatment. It needs the game's own recordings, which are not included.
+- `tools/voices/spatha.py`: makes the sword sounds.
 - `STEAM_DESCRIPTION.txt`: the Steam Workshop page text.

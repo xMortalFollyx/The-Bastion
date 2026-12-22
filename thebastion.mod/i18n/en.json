@@ -1,3 +1,7 @@
 {
-  "m.menus.msv_bulwark_fleet_operations_comma": "HOLD THE LINE · EVEN IN ORBIT"
+  "m.menus.msv_bulwark_fleet_operations_comma": "HOLD THE LINE · EVEN IN ORBIT",
+  "n.units.out_of_ammo_on_sidearm": "OUT OF AMMO: {name} draws a second weapon.",
+  "p.ui-dossier.dry_on_the_sidearm": "dry: on the second weapon",
+  "p.ui-dossier.kit_sidearm_tip": "Out of magazines: on the second weapon",
+  "bark.squad.dry_1": "Engaging!"
 }

@@ -1,13 +1,15 @@
 THE BASTION - A DROPNAUTS MOD
 Hold the line. Even in orbit.
 
-The Bastion turns your squad into spacefaring Spartans. It changes looks and sound only: weapons, gear, classes, health and balance stay exactly as the base game made them.
+The Bastion turns your squad into spacefaring Spartans. Out of ammunition, they draw a sword and charge. Guns, gear, classes, health and prices stay as the base game made them.
 
 WHAT YOU GET
 - Bastion troopers: the black helmet, red plume and burning eyes, over full space armour with a thruster pack. Male and female troopers each have their own cut.
 - Drop Leaders: Spartan suits nobody else ever wears.
 - Named leaders, each with their own armour and portrait: MortalFolly, Altius, Hesiod, Bexerk, Lord_Zhou, Lazy, Xeno, Yuki and Saturocat.
 - Spartan Leaders, male and female, in steel and crimson.
+- The spatha: a powered sword at every hip. When the magazines run dry, your Dropnauts draw it instead of a pistol and charge.
+- The Kestrel as a black bireme with a bronze ram. Its oars row through the sky and are pulled in when it lands.
 - A Bastion title screen, with your leaders on guard as drop pods come down.
 - Heroic male and female voices.
 - 16 original Greek and Spartan pieces of music, from a quiet lyre at dawn to shield-wall war drums.
@@ -21,7 +23,9 @@ HOW TO INSTALL
 GOOD TO KNOW
 - Leader names appear in campaigns you start with the mod on.
 - Rename a leader to a name on the list and they put on that armour.
-- Ground Forces, colonists, enemies and vehicles keep their normal look.
+- Your own orders always come before a charge, and nobody charges on hold fire.
+- Friendly patrols, Ground Forces, colonists, enemies and other vehicles keep their normal look.
+- In co-op, everyone should have the same version of the mod.
 
 SOURCE CODE AND LICENCE
 https://github.com/xMortalFollyx/The-Bastion

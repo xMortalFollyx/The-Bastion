@@ -1,0 +1,22 @@
+{
+ "thebastion_spatha_draw": {
+  "file": "spatha-draw.mp3",
+  "vol": 1
+ },
+ "thebastion_spatha_swing_1": {
+  "file": "spatha-swing_1.mp3",
+  "vol": 1
+ },
+ "thebastion_spatha_swing_2": {
+  "file": "spatha-swing_2.mp3",
+  "vol": 1
+ },
+ "thebastion_spatha_hit_1": {
+  "file": "spatha-hit_1.mp3",
+  "vol": 1
+ },
+ "thebastion_spatha_hit_2": {
+  "file": "spatha-hit_2.mp3",
+  "vol": 1
+ }
+}
