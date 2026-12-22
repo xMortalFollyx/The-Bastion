@@ -1,0 +1,32 @@
+THE BASTION
+Hold the line. Even in orbit.
+
+The Bastion turns your squad into spacefaring Spartans. It changes looks and sound only: weapons, gear, classes, health and balance stay exactly as the base game made them.
+
+WHAT YOU GET
+- Bastion troopers: the black helmet, red plume and burning eyes, over full space armour with a thruster pack. Men and women each have their own cut.
+- Drop Leaders: a gold-bronze Spartan suit nobody else ever wears.
+- Eight named leaders, each with his own armour and portrait: MortalFolly, Altius, Hesiod, Bexerk, Lord_Zhou, Lazy, Xeno and Yuki.
+- Women leaders: gold armour, pink crest, white cape.
+- Heroic voices for men and women.
+- 16 original Greek and Spartan pieces of music, from a quiet lyre at dawn to shield-wall war drums.
+
+HOW TO INSTALL
+1. Subscribe, then open Main menu > Mods.
+2. Turn off DropKnights and Imperial Dominion. They change the same things.
+3. Turn on The Bastion and allow Run code.
+4. Press Reload mods. Restart the game for the full experience.
+
+GOOD TO KNOW
+- Leader names appear in campaigns you start with the mod on.
+- Rename a male leader to one of the eight names and he puts on that armour.
+- Ground Forces, colonists, enemies and vehicles keep their normal look.
+
+SOURCE CODE AND LICENCE
+https://github.com/xMortalFollyx/The-Bastion
+Code, models and music: GNU General Public License v3.0. The voices are the game's own recordings, reprocessed, and belong to KAL Foundry. The Bastion and MortalFolly logos and characters belong to xMortalFollyx.
+
+THE BASTION COMMUNITY
+https://thebastion.tv/
+
+Unofficial fan mod. DROPNAUTS belongs to KAL Foundry, who did not make or endorse this mod.

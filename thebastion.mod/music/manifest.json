@@ -1,0 +1,578 @@
+{
+ "title_theme": {
+  "file": "the-bastion-stands.mp3",
+  "vol": 0.75,
+  "pool": [
+   "title"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 93.5
+ },
+ "transit_sails": {
+  "file": "oars-of-the-argo.mp3",
+  "vol": 0.75,
+  "pool": [
+   "title"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 99.8
+ },
+ "hub": {
+  "file": "syssitia.mp3",
+  "vol": 0.6,
+  "pool": [
+   "hub",
+   "city"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 96.9
+ },
+ "orbit": {
+  "file": "stars-over-taygetus.mp3",
+  "vol": 0.6,
+  "pool": [
+   "hub",
+   "orbit",
+   "transit",
+   "industrial",
+   "oceanic",
+   "alien"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 105.1
+ },
+ "wilderness_drift": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "orbit",
+   "village",
+   "temperate",
+   "city",
+   "industrial",
+   "wilderness",
+   "barren",
+   "desert",
+   "frozen",
+   "jungle"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 114.2
+ },
+ "village_hearth": {
+  "file": "olive-harvest.mp3",
+  "vol": 0.6,
+  "pool": [
+   "hub",
+   "village",
+   "temperate"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 90.8
+ },
+ "desert_dusk": {
+  "file": "road-to-the-hot-gates.mp3",
+  "vol": 0.6,
+  "pool": [
+   "wilderness",
+   "desert",
+   "volcanic",
+   "convoy"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 100.2
+ },
+ "frozen_glass": {
+  "file": "snow-on-olympus.mp3",
+  "vol": 0.6,
+  "pool": [
+   "barren",
+   "frozen",
+   "oceanic"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 110.2
+ },
+ "alien_glow": {
+  "file": "oracle-of-delphi.mp3",
+  "vol": 0.6,
+  "pool": [
+   "volcanic",
+   "alien",
+   "jungle"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 100.2
+ },
+ "convoy_road": {
+  "file": "march-of-the-perioikoi.mp3",
+  "vol": 0.6,
+  "pool": [
+   "transit",
+   "temperate",
+   "convoy"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 85.8
+ },
+ "tension": {
+  "file": "krypteia.mp3",
+  "vol": 0.6,
+  "pool": [
+   "tension",
+   "hostile_city"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 90.2
+ },
+ "hostile_city": {
+  "file": "at-the-enemy-gates.mp3",
+  "vol": 0.75,
+  "pool": [
+   "hostile_city"
+  ],
+  "tags": [
+   "combat",
+   "percussion"
+  ],
+  "len": 74.2
+ },
+ "combat": {
+  "file": "molon-labe.mp3",
+  "vol": 0.75,
+  "pool": [
+   "combat"
+  ],
+  "tags": [
+   "combat",
+   "percussion"
+  ],
+  "len": 72.3
+ },
+ "combat_drums": {
+  "file": "shield-wall.mp3",
+  "vol": 0.75,
+  "pool": [
+   "combat",
+   "ward_strike"
+  ],
+  "tags": [
+   "combat",
+   "percussion"
+  ],
+  "len": 79.7
+ },
+ "combat_foundry": {
+  "file": "the-three-hundred.mp3",
+  "vol": 0.75,
+  "pool": [
+   "combat",
+   "space_battle"
+  ],
+  "tags": [
+   "combat",
+   "percussion"
+  ],
+  "len": 70.6
+ },
+ "ward_strike": {
+  "file": "phalanx-among-the-stars.mp3",
+  "vol": 0.75,
+  "pool": [
+   "space_battle",
+   "ward_strike"
+  ],
+  "tags": [
+   "combat",
+   "percussion"
+  ],
+  "len": 75.3
+ },
+ "sting_victory": {
+  "file": "cue-victory.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 8.3
+ },
+ "sting_defended": {
+  "file": "cue-victory.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 8.3
+ },
+ "sting_cleared": {
+  "file": "cue-cleared.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 3.9
+ },
+ "sting_registered": {
+  "file": "cue-cleared.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 3.9
+ },
+ "sting_objective": {
+  "file": "cue-cleared.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 3.9
+ },
+ "sting_den": {
+  "file": "cue-cleared.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 3.9
+ },
+ "sting_kia": {
+  "file": "cue-fallen.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 7.0
+ },
+ "sting_arrival": {
+  "file": "cue-arrival.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 7.0
+ },
+ "sting_colony": {
+  "file": "cue-arrival.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 7.0
+ },
+ "sting_surrender": {
+  "file": "cue-truce.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 9.1
+ },
+ "sting_treaty": {
+  "file": "cue-truce.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 9.1
+ },
+ "sting_faction": {
+  "file": "cue-truce.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 9.1
+ },
+ "sting_failed": {
+  "file": "cue-defeat.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 8.3
+ },
+ "space_battle": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "hub_rest": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "city_watch": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "tension_pulse": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "tension_stalk": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "space_battle_broadside": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "village_square": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "colony_dawn": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "hostile_city_siege": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "desert_mirage": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "frozen_aurora": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "alien_canopy": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "wilderness_ridge": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "city_curfew": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "hub_watch": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "orbit_vigil": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "tension_shadows": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "combat_breach": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "space_battle_lance": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "jungle_vines": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "jungle_night": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "oceanic_tides": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "oceanic_storm": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "volcanic_ember": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "volcanic_ash": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "temperate_meadow": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "temperate_pines": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "convoy_haul": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "hostile_city_lockdown": {
+  "file": "eurotas-at-dawn.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 114.2
+ },
+ "combat_drive_layer": {
+  "file": "cue-cleared.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 3.9
+ },
+ "space_drive_layer": {
+  "file": "cue-cleared.mp3",
+  "vol": 0.6,
+  "pool": [
+   "thebastion_unused"
+  ],
+  "len": 3.9
+ }
+}
