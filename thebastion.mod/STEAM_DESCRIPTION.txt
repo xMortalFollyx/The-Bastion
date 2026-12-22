@@ -15,7 +15,7 @@ WHAT YOU GET
 - A Bastion interface: basalt and bronze panels, crimson banners and a Greek key.
 - The recruit window shows each Spartan in full armour with the gun you pick.
 - A Bastion title screen, with your leaders on guard as drop pods come down.
-- Heroic male and female voices.
+- Heroic male and female voices, and Spartan pilots on the radio.
 - 16 original Greek and Spartan pieces of music, from a quiet lyre at dawn to shield-wall war drums.
 
 HOW TO INSTALL

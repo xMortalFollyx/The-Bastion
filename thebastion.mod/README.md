@@ -19,7 +19,7 @@ equipment, classes, health and prices are the base game's own.
   docking work as before. It grows with every section, and towers and roofs fold away when you look inside.
 - **Title screen:** the leaders on guard under the Bastion emblem, with drop pods coming down. It is marked "A DROPNAUTS
   MOD" in honour of KAL Foundry's game. Every button works and sits in the same place in the list.
-- **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo.
+- **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo. The Kestrel's pilot and the strike pilots are Spartans too, over a helmet radio.
 - **Music:** 16 original pieces and 6 short cues for lyre, aulos, war horns, men's choir, war drums and shields, in Greek
   modes and metres. They replace all of the game's own music.
 
@@ -41,6 +41,12 @@ Friendly patrols, Ground Forces, colonists, enemies and other vehicles keep the 
 In co-op, everyone should have the same version of the mod, because the spatha changes combat.
 
 What changed in each version is in `CHANGELOG.md`.
+
+## Structures and interface
+
+Every structure you can build has a Bastion model: marble, columns, red tiles and bronze pediments for the colony, black
+basalt with shields for the defences. They keep the size, footprint, doors and price of the originals. The game's menus
+and panels wear black, bronze and crimson. Friend, foe and warning colours, and the colour-blind setting, are unchanged.
 
 ## Install
 
@@ -66,7 +72,7 @@ may use, change and share them, as long as you share your version under the same
 
 **Not covered by the GPL:**
 
-- The files in `sfx/voice/spartans`. They are the game's own squad recordings, reprocessed, and belong to KAL Foundry.
+- The files in `sfx/voice/spartans` and `sfx/voice/pilots`. They are the game's own recordings, reprocessed, and belong to KAL Foundry.
 - The Bastion and MortalFolly names, logos and character art and the portraits made from them, which belong
   to xMortalFollyx.
 

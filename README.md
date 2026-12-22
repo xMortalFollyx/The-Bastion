@@ -27,7 +27,7 @@ equipment, classes, health and prices are the base game's own.
   docking work as before. It grows with every section, and towers and roofs fold away when you look inside.
 - **Title screen:** the leaders on guard under the Bastion emblem, with drop pods coming down. It is marked "A DROPNAUTS
   MOD" in honour of KAL Foundry's game. Every button works and sits in the same place in the list.
-- **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo.
+- **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo. The Kestrel's pilot and the strike pilots are Spartans too, over a helmet radio.
 - **Music:** 16 original pieces and 6 short cues for lyre, aulos, war horns, men's choir, war drums and shields, in Greek
   modes and metres. They replace all of the game's own music.
 
@@ -80,7 +80,7 @@ may use, change and share them, as long as you share your version under the same
 
 **Not covered by the GPL:**
 
-- The files in `sfx/voice/spartans`. They are the game's own squad recordings, reprocessed, and belong to KAL Foundry.
+- The files in `sfx/voice/spartans` and `sfx/voice/pilots`. They are the game's own recordings, reprocessed, and belong to KAL Foundry.
 - The Bastion and MortalFolly names, logos and character art (`tools/art` and the portraits made from them), which belong
   to xMortalFollyx.
 
@@ -94,6 +94,7 @@ DROPNAUTS and its name belong to KAL Foundry. This is an unofficial fan mod, not
 - `tools/music/`: the band and the songs, written as Python.
 - `tools/title/`: working scripts for the title screen pictures.
 - `tools/voices/heroic.py`: the voice treatment. It needs the game's own recordings, which are not included.
+- `tools/voices/pilots.py`: the same treatment for the pilots.
 - `tools/voices/spatha.py`: makes the sword sounds.
 - `tools/figures/figures.js`: draws the full figures and guns in the recruit window.
 - `tools/film/`: working scripts for the trailer, "The Bastion Holds".

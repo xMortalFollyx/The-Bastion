@@ -2,6 +2,10 @@
 
 Newest first. The version is also shown on the title screen, under the logo.
 
+## Update 8: version 1.5.1 (2026-12-22)
+
+- The Kestrel's pilot and the strike pilots now speak in the Spartan voice, over a helmet radio: all 28 of their lines.
+
 ## Update 7: version 1.5.0 (2026-12-22)
 
 - Every structure you can build now has a Greco-Roman Bastion model: marble walls, columns, red tiled roofs and bronze pediments for the colony, black basalt and shields for the defences. Sizes, footprints and prices are unchanged.
