@@ -2,6 +2,11 @@
 
 Newest first. The version is also shown on the title screen, under the logo.
 
+## Update 10: version 1.6.1 (2026-12-22)
+
+- The Kite carries two 30 mm cannons on her bow, and her shots and muzzle flashes come from their barrels. Damage is unchanged.
+- Three jets at the Kite's stern light up in flight.
+
 ## Update 9: version 1.6.0 (2026-12-22)
 
 - Ground Forces are hoplites, in four suits. They start with a spear and shield instead of a rifle, charge enemies who come near and take half damage from the front. Guns you issue them replace the spear.

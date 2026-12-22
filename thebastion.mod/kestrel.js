@@ -170,6 +170,7 @@ function ramp(P, art) {
 // ---- The crew at the oars: rowing in the air, oars pulled in on the ground.
 const smooth = k => k * k * (3 - 2 * k);
 // Each ship: { body, banks: [{ oar, glow, light, slope, ship }], oars: [{ s, bank, i, x, y, z }] }, by the id of its hull.
+// A ship with engines adds flames: [{ id, light, fade }] and jets: [[x, y, z, size]], where each flame burns out along -x.
 const fleet = new Map();
 export const crewShip = (hull, plan) => fleet.set(hull, plan);
 export async function rowers(api) {
@@ -204,9 +205,17 @@ export async function rowers(api) {
       group.add(glow);
       return many;
     });
+    const flames = (plan.flames || []).map(kind => {
+      const one = forge.propMesh(kind.id), paint = one.material.clone();
+      paint.map = null; paint.color.setHex(0); paint.emissive?.setHex(kind.light); paint.transparent = true; paint.opacity = kind.fade; paint.depthWrite = false;
+      const many = new Many(one.geometry, paint, plan.jets.length); many.frustumCulled = false; many.name = 'bastion-jets';
+      // The game stands every model on the ground: remember where the middle of the flame ended up
+      one.geometry.computeBoundingBox(); many.userData.middle = (one.geometry.boundingBox.min.y + one.geometry.boundingBox.max.y) / 2;
+      return many;
+    });
     for (const o of old) o.visible = false;
-    group.add(body, ...banks);
-    const crew = { group, plan, banks, phase: Math.random() * 6, ship: 1, still: 9, last: null };
+    group.add(body, ...banks, ...flames);
+    const crew = { group, plan, banks, flames, phase: Math.random() * 6, ship: 1, still: 9, last: null };
     pose(crew); crews.push(crew);
   }
   function pose(crew) {
@@ -217,6 +226,14 @@ export async function rowers(api) {
         (1 - out) * k.ship, crew.banks[o.bank].instanceMatrix.array, 16 * at[o.bank]++);
     }
     for (const b of crew.banks) b.instanceMatrix.needsUpdate = true;
+    // Engines: they light as the oars go out, and flicker
+    crew.flames.forEach((many, n) => {
+      crew.plan.jets.forEach(([x, y, z, size], i) => {
+        const beat = .86 + .10 * Math.sin(crew.phase * 9 + i * 2.1 + n) + .08 * Math.random(), wide = Math.max(.001, out * size), a = many.instanceMatrix.array, at = i * 16;
+        a.fill(0, at, at + 16); a[at] = wide * beat; a[at + 5] = a[at + 10] = wide; a[at + 12] = x; a[at + 13] = y - many.userData.middle * wide; a[at + 14] = z; a[at + 15] = 1;
+      });
+      many.instanceMatrix.needsUpdate = true;
+    });
   }
   const root = o => { while (o.parent) o = o.parent; return o; };
   function update(game, dt) {
