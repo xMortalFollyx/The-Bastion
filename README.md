@@ -44,6 +44,8 @@ Friendly patrols, Ground Forces, colonists, enemies and other vehicles keep the 
 
 In co-op, everyone should have the same version of the mod, because the spatha changes combat.
 
+What changed in each version is in [CHANGELOG.md](thebastion.mod/CHANGELOG.md).
+
 ## Install
 
 1. Put the `thebastion.mod` folder in the mods folder (Main menu > Mods > Open mods folder). Keep that exact folder
@@ -83,4 +85,6 @@ DROPNAUTS and its name belong to KAL Foundry. This is an unofficial fan mod, not
 - `tools/title/`: working scripts for the title screen pictures.
 - `tools/voices/heroic.py`: the voice treatment. It needs the game's own recordings, which are not included.
 - `tools/voices/spatha.py`: makes the sword sounds.
-- `STEAM_DESCRIPTION.txt`: the Steam Workshop page text.
+- `tools/release.py`: numbers a new update.
+- `tools/steam/picture.py`: makes the Steam picture, `thebastion.mod/preview.png`.
+- `thebastion.mod/STEAM_DESCRIPTION.txt`: the Steam Workshop page text.

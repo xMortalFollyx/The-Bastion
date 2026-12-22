@@ -27,6 +27,9 @@ GOOD TO KNOW
 - Friendly patrols, Ground Forces, colonists, enemies and other vehicles keep their normal look.
 - In co-op, everyone should have the same version of the mod.
 
+VERSION
+The version is on the title screen, and CHANGELOG.md in the mod lists what changed in each update.
+
 SOURCE CODE AND LICENCE
 https://github.com/xMortalFollyx/The-Bastion
 Code, models and music: GNU General Public License v3.0. The voices are the game's own recordings, reprocessed, and belong to KAL Foundry. The Bastion and MortalFolly logos and characters belong to xMortalFollyx.

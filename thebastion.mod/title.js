@@ -36,6 +36,8 @@ ${home} .m-word .m-logo::before{content:"THE";position:absolute;left:4px;top:0;f
 ${home} .m-word .m-logo::after{content:"A DROPNAUTS MOD";position:absolute;left:3px;bottom:0;font:900 28px/28px var(--font-display);letter-spacing:.035em;color:var(--accent);text-shadow:0 2px 0 #05060b;white-space:nowrap}
 ${home} .m-word .m-haz{height:16px;margin:9px 0 9px;opacity:1;background:url("${key}") 0 0/28px 16px repeat-x}
 ${home} .m-word .m-tag{color:#e6bd4c}
+/* The mod's version, from mod.json. */
+${home} .m-word .m-tag::after{content:var(--tb-version,"");color:#e8edf5}
 ${home} .m-btn:not(:disabled) i{color:#c9973a}
 ${home} .m-btn:not(:disabled):is(:hover,:focus-visible){color:#fff;background:linear-gradient(90deg,#b0101ad9,#b0101a59 60%,#b0101a00)}
 ${home} .m-btn:not(:disabled):is(:hover,:focus-visible) i{color:#ffe09a}
@@ -45,6 +47,9 @@ body.menu-title:not(.menu-home) #tb-title .tb-eye{animation:none;opacity:.6;will
 @media (prefers-reduced-motion:reduce){#tb-title .tb-pod,#tb-title .tb-ash{display:none}#tb-title .tb-eye{animation:none;opacity:.6}}
 `;
   document.head.append(style);
+  fetch(api.url + 'mod.json').then(r => r.json()).then(({ version }) => {
+    if (/^[\d.]+$/.test(version)) document.documentElement.style.setProperty('--tb-version', '" · V' + version + '"');
+  }).catch(() => {});
 
   const scene = document.createElement('div');
   scene.id = 'tb-title';

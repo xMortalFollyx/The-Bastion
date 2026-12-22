@@ -37,6 +37,8 @@ Friendly patrols, Ground Forces, colonists, enemies and other vehicles keep the 
 
 In co-op, everyone should have the same version of the mod, because the spatha changes combat.
 
+What changed in each version is in `CHANGELOG.md`.
+
 ## Install
 
 1. Put the `thebastion.mod` folder in the mods folder (Main menu > Mods > Open mods folder). Keep that exact folder
