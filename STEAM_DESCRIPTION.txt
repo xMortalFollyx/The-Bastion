@@ -1,4 +1,4 @@
-THE BASTION
+THE BASTION - A DROPNAUTS MOD
 Hold the line. Even in orbit.
 
 The Bastion turns your squad into spacefaring Spartans. It changes looks and sound only: weapons, gear, classes, health and balance stay exactly as the base game made them.
@@ -8,6 +8,7 @@ WHAT YOU GET
 - Drop Leaders: Spartan suits nobody else ever wears.
 - Named leaders, each with their own armour and portrait: MortalFolly, Altius, Hesiod, Bexerk, Lord_Zhou, Lazy, Xeno, Yuki and Saturocat.
 - Spartan Leaders, male and female, in steel and crimson.
+- A Bastion title screen, with your leaders on guard as drop pods come down.
 - Heroic male and female voices.
 - 16 original Greek and Spartan pieces of music, from a quiet lyre at dawn to shield-wall war drums.
 

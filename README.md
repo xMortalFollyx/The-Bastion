@@ -1,8 +1,9 @@
-# The Bastion
+# The Bastion - A DROPNAUTS mod
 
 Your Dropnauts become spacefaring Spartans. Looks and sound only: weapons, equipment, classes, health and balance are the
 base game's own.
 
+![Title screen](docs/title.jpg)
 ![Squad in game](docs/squad.jpg)
 ![Drop Leaders](docs/leaders-1.jpg)
 ![Drop Leaders](docs/leaders-2.jpg)
@@ -13,6 +14,8 @@ base game's own.
 - **Named leaders:** everyone who leads a drop takes a leader's name, and each name has its own armour and portrait.
 - **Female leaders:** Saturocat, in pink and gold with armoured cat ears.
 - **Spartan Leaders:** male or female, in polished steel and crimson. Any leader without a name on the list is one.
+- **Title screen:** the leaders on guard under the Bastion emblem, with drop pods coming down. It is marked "A DROPNAUTS
+  MOD" in honour of KAL Foundry's game. Every button works and sits in the same place in the list.
 - **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo.
 - **Music:** 16 original pieces and 6 short cues for lyre, aulos, war horns, men's choir, war drums and shields, in Greek
   modes and metres. They replace all of the game's own music.
@@ -37,7 +40,7 @@ Ground Forces, colonists, enemies and vehicles keep their normal look.
 1. Put the `thebastion.mod` folder in the mods folder (Main menu > Mods > Open mods folder). Keep that exact folder
    name: the game does not load the mod from a folder called anything else.
 2. Turn off DropKnights and Imperial Dominion. They change the same things.
-3. Turn on The Bastion and allow Run code. Leader armour, female armour, portraits, names and music timing need it.
+3. Turn on The Bastion and allow Run code. Leader armour, female armour, title screen, portraits, names and music timing need it.
 4. Press Reload mods.
 
 Leader names appear in campaigns started with this mod. In an older save, leaders keep their names and wear the
@@ -68,5 +71,6 @@ DROPNAUTS and its name belong to KAL Foundry. This is an unofficial fan mod, not
 - `tools/armour/armour.py`: builds every suit of armour.
 - `tools/portraits.py`: makes the portraits from the artwork in `tools/art`.
 - `tools/music/`: the band and the songs, written as Python.
+- `tools/title/`: working scripts for the title screen pictures.
 - `tools/voices/heroic.py`: the voice treatment. It needs the game's own recordings, which are not included.
 - `STEAM_DESCRIPTION.txt`: the Steam Workshop page text.
