@@ -4,11 +4,12 @@ Your Dropnauts become spacefaring Spartans. Looks and sound only: weapons, equip
 base game's own.
 
 - **Bastion troopers:** every Dropnaut wears the black Bastion helmet with its red plume and burning eyes, over full
-  gunmetal space armour with blue and red trim and a twin-thruster pack. Men and women each have their own cut.
-- **Drop Leaders:** a gold-bronze Spartan suit that nobody else ever wears.
-- **Named leaders:** men who lead a drop take one of eight names, and each name has its own armour and portrait.
-- **Women leaders:** gold armour with a pink crest and skirt and a white cape. They keep the game's names.
-- **Voices:** heroic voices for all four men and all four women: deeper, stronger, with a short bronze-hall echo.
+  gunmetal space armour with blue and red trim and a twin-thruster pack. Male and female troopers each have their own cut.
+- **Drop Leaders:** Spartan suits that nobody else ever wears.
+- **Named leaders:** everyone who leads a drop takes a leader's name, and each name has its own armour and portrait.
+- **Female leaders:** Saturocat, in pink and gold with armoured cat ears.
+- **Spartan Leaders:** male or female, in polished steel and crimson. Any leader without a name on the list is one.
+- **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo.
 - **Music:** 16 original pieces and 6 short cues for lyre, aulos, war horns, men's choir, war drums and shields, in Greek
   modes and metres. They replace all of the game's own music.
 
@@ -22,6 +23,8 @@ base game's own.
 | Lazy | silver, half-closed eyes, bedroll | purple tail | purple |
 | Xeno | dark violet, lit green | glowing spines | none |
 | Yuki | white | ice blue | ice blue |
+| Saturocat | gold, cat ears | pink | white and pink |
+| Spartan Leader | steel, gold laurel | crimson | crimson |
 
 Ground Forces, colonists, enemies and vehicles keep their normal look.
 
@@ -30,14 +33,14 @@ Ground Forces, colonists, enemies and vehicles keep their normal look.
 1. Put the `thebastion.mod` folder in the mods folder (Main menu > Mods > Open mods folder). Keep that exact folder
    name: the game does not load the mod from a folder called anything else.
 2. Turn off DropKnights and Imperial Dominion. They change the same things.
-3. Turn on The Bastion and allow Run code. Leader armour, women's armour, portraits, names and music timing need it.
+3. Turn on The Bastion and allow Run code. Leader armour, female armour, portraits, names and music timing need it.
 4. Press Reload mods.
 
 Leader names appear in campaigns started with this mod. In an older save, leaders keep their names and wear the
-gold-bronze suit. Rename a leader to one of the eight names to give him that armour.
+Spartan Leader suit. Rename a leader to a name on the list to give them that armour.
 
 Want a particular leader from the start? On the New Campaign screen, type one of these galaxy seeds: MortalFolly 302,
-Altius 309, Hesiod 300, Bexerk 301, Lord_Zhou 317, Lazy 307, Xeno 308, Yuki 311, a woman leader 303.
+Altius 309, Hesiod 300, Bexerk 301, Lord_Zhou 317, Lazy 307, Xeno 308, Yuki 311, Saturocat 303, a female Spartan Leader 305, a male Spartan Leader 327.
 (Checked with game version 0.1.0+20261220.)
 
 ## Source and licence

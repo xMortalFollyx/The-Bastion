@@ -1,10 +1,25 @@
-// Men who lead a drop take one of the eight leader names. Women leaders and everyone else keep the game's names.
-import { dub, hash, isWoman, namedLeader } from './people.js';
+// Everyone who leads a drop takes a leader's name. Everyone else keeps the game's names.
+import { GAP, dub, hash, isFemale, namedLeader } from './people.js';
 
 // Names given on the New Campaign and recruit screens, before the soldier exists: original name -> leader name.
 export const promised = new Map();
 
+function fitGap(api) {
+  // The browser only mixes fonts whose weight and style match, so shadow each of the game's faces.
+  const done = new Set();
+  for (const f of [...document.fonts]) {
+    const family = f.family.replace(/["']/g, ''), key = [family, f.weight, f.style, f.stretch].join();
+    if (done.has(key)) continue;
+    done.add(key);
+    const face = new FontFace(family, 'url("' + api.url + 'font.ttf")',
+      { unicodeRange: 'U+' + GAP.codePointAt(0).toString(16), weight: f.weight, style: f.style, stretch: f.stretch });
+    document.fonts.add(face);
+    face.load().catch(() => {});
+  }
+}
+
 export function leaderNames(api) {
+  fitGap(api);
   // Only campaigns started with this mod are renamed. Each leader is named once, so a player's own rename stays.
   const key = api.registerCampaignField('leaders', c => ({ on: !(c?.time > 60), named: {} }));
   const mine = c => !!c?.[key]?.on;
@@ -14,15 +29,18 @@ export function leaderNames(api) {
     const c = game?.campaign, squad = game?.squad || [];
     for (const u of squad) {
       if (!u || u.role !== 'leader' || u.militia || u.groundForces || u.civilian) continue;
-      if (mine(c) && u.id != null && !(c[key].named ||= {})[u.id]) {
-        if (!isWoman(u) && !namedLeader(u.name)) {
+      const female = isFemale(u), named = mine(c) ? c[key].named ||= {} : null, was = named?.[u.id];
+      // Version 1.0 left female leaders with the game's names (true); name those too, unless the player already has.
+      if (named && u.id != null && (!was || (was === true && female && !u.face))) {
+        if (!namedLeader(u.name)) {
           u.face ??= u.name;
-          u.name = dub(u.name, new Set(squad.map(s => s?.name)));
+          u.name = dub(u.name, female, new Set(squad.map(s => s?.name)));
         }
-        c[key].named[u.id] = true;
       }
-      // The game would give "Yuki" a woman's voice, and might guess for the other names.
-      if (namedLeader(u.name) && !/^m[1-4]$/.test(u.voice || '')) u.voice = 'm' + (1 + hash(u.name) % 4);
+      if (named && u.id != null) named[u.id] = female ? 'f' : 'm';
+      // Leader names tell the game nothing about the voice (it takes "Yuki" for female), so settle it here.
+      if (namedLeader(u.name) && !(female ? /^f[1-4]$/ : /^m[1-4]$/).test(u.voice || ''))
+        u.voice = (female ? 'f' : 'm') + (1 + hash(u.face || u.name) % 4);
     }
   };
   api.registerSystem({ name: 'names', every: 0.25,
@@ -41,8 +59,8 @@ export function leaderNames(api) {
   const rename = (cards, taken) => {
     for (const card of cards) {
       const [, name, role] = (card.querySelector('[data-portrait^="c:"]')?.dataset.portrait || '').split(':');
-      if (!name || role !== 'leader' || isWoman({ name })) continue;
-      const leader = dub(name, taken);
+      if (!name || role !== 'leader') continue;
+      const leader = dub(name, isFemale({ name }), taken);
       taken.add(leader);
       promised.set(name, leader);
       const brief = name.replace(/^(\S)\S*\s+/, '$1. ');

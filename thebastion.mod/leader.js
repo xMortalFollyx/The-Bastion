@@ -1,6 +1,6 @@
 // Armour by person. The game deals squad outfits out at random, so this checks every Dropnaut: Drop Leaders always wear
-// their own suit, everyone else the Bastion helmet, and men and women each get their own cut.
-import { isWoman, leaderStyle } from './people.js';
+// their own suit, everyone else the Bastion helmet, and male and female each have their own cut.
+import { isFemale, leaderStyle } from './people.js';
 
 // Arms only move once the game's combat module has loaded. A body built before that has its arms fixed in one
 // pose, and the game keeps such a body for everyone who looks the same. So never build one early, and if any
@@ -52,7 +52,7 @@ export async function bastionArmour(api) {
   api.patchTable({ table: 'OUTFITS', add: outfits });
 
   const suitFor = u => api.id + ':' + (u.role === 'leader'
-    ? (isWoman(u) ? 'leaderF' : 'leader_' + leaderStyle(u)) : isWoman(u) ? 'trooperF' : 'trooper');
+    ? 'leader_' + leaderStyle(u) : isFemale(u) ? 'trooperF' : 'trooper');
 
   // The game picks from the squad's outfits with this sum over a soldier's features.
   const pick = (l, n) => (l.skin + l.hair * 3 + l.cloth * 5 + l.head * 7 + l.tint) % n;

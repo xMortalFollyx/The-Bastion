@@ -1,9 +1,9 @@
 {
   "id": "thebastion.mod",
   "name": "The Bastion",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "xMortalFollyx",
-  "description": "The Bastion: your Dropnauts become spacefaring Spartans. Black-helmed Bastion armour for the squad, a gold-bronze suit of their own for Drop Leaders, eight named leaders with matching armour and portraits, a pink-crested heroine for women leaders, heroic voices for men and women, and a full Greek and Spartan soundtrack. Looks and sound only. Weapons, gear, classes and balance are the base game's own.",
+  "description": "The Bastion: your Dropnauts become spacefaring Spartans. Black-helmed Bastion armour for the squad, suits of their own for Drop Leaders, nine named leaders with matching armour and portraits, male and female Spartan Leaders, heroic male and female voices, and a full Greek and Spartan soundtrack. Looks and sound only. Weapons, gear, classes and balance are the base game's own.",
   "script": "main.js",
   "preview": "preview.png",
   "requires": {

@@ -1,17 +1,20 @@
 // Portraits: the Bastion helmet for the squad, the Spartan of the same name for each Drop Leader.
-import { LEADERS, ROLES, leaderStyle } from './people.js';
+import { FEMALE_LEADERS, MALE_LEADERS, ROLES, leaderStyle } from './people.js';
 import { promised } from './names.js';
 
 export function spartanPortraits(api) {
   const url = file => 'url("' + api.url + 'portraits/' + file + '.png")';
-  const troops = ROLES.filter(r => r !== 'leader'), leaders = [...LEADERS.map(l => l.toLowerCase()), 'heroine'];
+  const troops = ROLES.filter(r => r !== 'leader'), leaders = [...[...MALE_LEADERS, ...FEMALE_LEADERS].map(l => l.toLowerCase()), 'spartan_m', 'spartan_f'];
   const styles = [...troops.map(r => [r, r]), ...leaders.map(l => ['leader-' + l, 'leader-' + l])];
   document.getElementById('bastion-portraits')?.remove();
   const css = document.createElement('style');
   css.id = 'bastion-portraits';
   css.textContent = styles.map(([key, file]) =>
     `canvas[data-bastion="${key}"]{object-position:-9999px 0!important;background:${url(file)} center/cover no-repeat!important}` +
-    `\n[data-bastion="${key}"]>img.dz-art__i{content:${url(file)};object-position:50% 30%}`).join('\n');
+    `\n[data-bastion="${key}"]>img.dz-art__i{content:${url(file)};object-position:50% 30%}`).join('\n') +
+    // Some leader names are longer than the soldier panel's title leaves room for.
+    '\n.dz-chead:has([data-bastion^="leader-"]) .dz-name{font:600 18px "Barlow Condensed",sans-serif;letter-spacing:0}' +
+    '\n.dz-chead:has([data-bastion^="leader-spartan"]) .dz-name{font:600 15px "Barlow Condensed",sans-serif!important;letter-spacing:0!important}';
   document.head.append(css);
 
   let game = null;
@@ -19,7 +22,7 @@ export function spartanPortraits(api) {
     let u;
     if (id[0] === 'c') {
       const [, name, role] = id.split(':');
-      u = { name: promised.get(name) || name, role };
+      u = { name: promised.get(name) || name, face: name, role };
     } else u = game?.squad?.find(s => s && 'u' + s.id === id);
     // Ground Forces and militia share these small pictures and keep the game's own.
     if (!u || u.militia || u.groundForces || u.civilian || !ROLES.includes(u.role)) return '';

@@ -4,11 +4,11 @@ Hold the line. Even in orbit.
 The Bastion turns your squad into spacefaring Spartans. It changes looks and sound only: weapons, gear, classes, health and balance stay exactly as the base game made them.
 
 WHAT YOU GET
-- Bastion troopers: the black helmet, red plume and burning eyes, over full space armour with a thruster pack. Men and women each have their own cut.
-- Drop Leaders: a gold-bronze Spartan suit nobody else ever wears.
-- Eight named leaders, each with his own armour and portrait: MortalFolly, Altius, Hesiod, Bexerk, Lord_Zhou, Lazy, Xeno and Yuki.
-- Women leaders: gold armour, pink crest, white cape.
-- Heroic voices for men and women.
+- Bastion troopers: the black helmet, red plume and burning eyes, over full space armour with a thruster pack. Male and female troopers each have their own cut.
+- Drop Leaders: Spartan suits nobody else ever wears.
+- Named leaders, each with their own armour and portrait: MortalFolly, Altius, Hesiod, Bexerk, Lord_Zhou, Lazy, Xeno, Yuki and Saturocat.
+- Spartan Leaders, male and female, in steel and crimson.
+- Heroic male and female voices.
 - 16 original Greek and Spartan pieces of music, from a quiet lyre at dawn to shield-wall war drums.
 
 HOW TO INSTALL
@@ -19,7 +19,7 @@ HOW TO INSTALL
 
 GOOD TO KNOW
 - Leader names appear in campaigns you start with the mod on.
-- Rename a male leader to one of the eight names and he puts on that armour.
+- Rename a leader to a name on the list and they put on that armour.
 - Ground Forces, colonists, enemies and vehicles keep their normal look.
 
 SOURCE CODE AND LICENCE

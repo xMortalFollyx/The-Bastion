@@ -58,6 +58,9 @@ def leader_head(c):
         for p in h[-7:]: p['size'][2] = .034
         h += arc(c['glow'], .176, 36, -106, 6, .034, .040)
         for p in h[-6:]: p['size'][2] = .030; p['glow'] = True
+    if c.get('ears'):
+        for s in (-1, 1):
+            h += [part('cone', m, [.060, .135, .034], [s * .098, .905, .010], [0, 0, s * -.26]), part('cone', k, [.036, .085, .020], [s * .097, .892, .030], [0, 0, s * -.26])]
     if c.get('laurel'):
         for s in (-1, 1):
             for i in range(4):
@@ -141,7 +144,12 @@ LEADERS = {
  'xeno': ('Xeno', dict(metal='#3a2a55', light='#6d5a94', deep='#1e1530', plume='#1f1a2c', plume2='#1f1a2c', cloak='#22301f', cloak2='#182216', eyes='#9dff3a', glow='#8cff2e', crest='spines', pauldrons=2, drape='none', skirt='#2b2140', skirt2='#3a2a55')),
  'yuki': ('Yuki', dict(metal='#dfe8f0', light='#ffffff', deep='#8ba3b8', plume='#7fd0f2', plume2='#52a9d6', cloak='#bfe3f5', cloak2='#8cc4e2', eyes='#5fd8ff', glow='#8fe6ff', drape='full')),
 }
-HEROINE = dict(metal='#d9a019', light='#f6c744', deep='#94680f', plume='#ff8fc4', plume2='#f56bae', cloak='#fbeaf2', cloak2='#ff9fcb', skirt='#ffb3d6', skirt2='#ff8fc4', belt='#7d4a34', eyes='#ffffff', glow='#ffd0e6')
+# Female Drop Leaders. Saturocat has the pink and gold of the supplied artwork, and the ears to go with her name.
+HEROINE = dict(ears=True, metal='#d9a019', light='#f6c744', deep='#94680f', plume='#ff8fc4', plume2='#f56bae', cloak='#fbeaf2', cloak2='#ff9fcb', skirt='#ffb3d6', skirt2='#ff8fc4', belt='#7d4a34', eyes='#ffffff', glow='#ffd0e6')
+
+# The Spartan Leader, man or woman: polished steel and crimson, for any leader without a name on the list.
+SPARTAN = dict(metal='#8f98a4', light='#dfe5ec', deep='#4a525e', plume='#b3122a', plume2='#7d0b1d', cloak='#9e1026', cloak2='#6d0a1a', eyes='#ffffff', glow='#ff8a8a', laurel=True, trim='#e0b04a')
+SPARTAN_F = {**SPARTAN, 'plume': '#e0405e', 'plume2': '#b82744', 'cloak': '#c22a47', 'cloak2': '#8f1a32', 'glow': '#ffb0bd'}
 
 # ---------------------------------------------------------------- troopers: the Bastion emblem's helmet
 STEEL = dict(metal='#323944', light='#a3adbb', mid='#535d6b', deep='#15181d', red='#c8141a', red2='#8a0c12', blue='#2f5fae')
@@ -209,7 +217,8 @@ def check(name, o):
     print(f'{name:14} {len(parts)} parts, {len(colours)} colours')
 
 if __name__ == '__main__':
-    extra = {'trooperF': trooper(True), 'leaderF': leader('Drop Leader', dict(HEROINE), True)}
+    extra = {'trooperF': trooper(True), 'leader_saturocat': leader('Drop Leader: Saturocat', dict(HEROINE), True),
+             'leader_spartan_m': leader('Spartan Leader', dict(SPARTAN)), 'leader_spartan_f': leader('Spartan Leader (female)', dict(SPARTAN_F), True)}
     for key, (name, c) in LEADERS.items(): extra['leader_' + key] = leader('Drop Leader: ' + name, dict(c))
     base = trooper(False); check('trooper', base)
     for k, o in extra.items(): check(k, o)
