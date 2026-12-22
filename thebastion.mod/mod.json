@@ -1,9 +1,9 @@
 {
   "id": "thebastion.mod",
   "name": "The Bastion",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": "xMortalFollyx",
-  "description": "The Bastion, a DROPNAUTS mod: your Dropnauts become spacefaring Spartans. Black-helmed Bastion armour for the squad, suits of their own for Drop Leaders, nine named leaders with matching armour and portraits, a spatha they draw and charge with when the ammunition runs out, the Kestrel as a black bireme that rows through the sky, the Bulwark as a great war galley, a Bastion title screen, heroic voices, and a full Greek and Spartan soundtrack.",
+  "description": "The Bastion, a DROPNAUTS mod: your Dropnauts become spacefaring Spartans. Black-helmed Bastion armour for the squad, suits of their own for Drop Leaders, nine named leaders with matching armour and portraits, a spatha they draw and charge with when the ammunition runs out, the Kestrel as a black bireme that rows through the sky, the Bulwark as a great war galley, every buildable structure in Greco-Roman style, a Bastion interface and title screen, heroic voices, and a full Greek and Spartan soundtrack.",
   "script": "main.js",
   "preview": "preview.png",
   "requires": {
@@ -11,7 +11,9 @@
       "table:OUTFITS",
       "table:WDEF",
       "table:CRAFT",
-      "table:SHIPS"
+      "table:SHIPS",
+      "table:BUILDABLES",
+      "table:COLONY_PROPS"
     ]
   },
   "conflicts": [

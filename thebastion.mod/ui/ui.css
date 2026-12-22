@@ -1,0 +1,49 @@
+/* The Bastion interface: black basalt, bronze edges, crimson banners and a Greek key. Colours and patterns only; every
+   button keeps its place, its size and its lettering. Friend, foe and warning colours stay the game's own, and so does
+   everything the colour-blind setting changes. */
+body.theme-v1:not(.menu-home):not(#tb){
+--tb-key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9'%3E%3Cpath d='M0 8.5h13V2H4.5v3.5H9' fill='none' stroke='%23c9973a'/%3E%3Cpath d='M12.5 8.5H16M0 .5h16' stroke='%23c9973a' stroke-opacity='.75'/%3E%3C/svg%3E");
+--gm-0:#0b0809;--gm-1:#141011;--gm-2:#1d1718;--gm-3:#272021;--gm-4:#322829;--gm-5:#403233;
+--bezel:#74562c;--bezel-hi:#b98a3c;--lit:rgba(255,222,160,.30);--seam-d:#070505;--seam-l:rgba(255,220,170,.07);
+--amber:#e2ae45;--amber-hi:#f8d27c;--amber-lo:#83591c;--amber-glow:rgba(226,174,69,.35);
+--ice:#d9cdb6;--ice-hi:#f4ecdb;--ice-lo:#75694f;--ice-glow:rgba(217,205,182,.25);
+--t1:#f6f0e4;--t2:#d2c7b6;--t3:#a29584;--t4:#756959;
+--plate-rim:linear-gradient(180deg,#d9a94c 0,#7a5626 26%,#35261a 100%);
+--plate-face:linear-gradient(180deg,#2c2223 0,#201819 34%,#171112 100%);
+--plate-brush:linear-gradient(transparent,transparent);
+--module-rim:linear-gradient(180deg,#b98a3c,#6b4c24 40%,#3a2a1b);
+--module-face:linear-gradient(180deg,rgba(35,27,28,.97),rgba(19,14,15,.97));
+--lit-edge:linear-gradient(90deg,transparent 0,rgba(255,214,130,.55) 10%,rgba(255,214,130,.2) 70%,transparent 100%);
+--well-fill:linear-gradient(180deg,#0c0909,#151011);
+--btn-rim:linear-gradient(180deg,#a07c40,#57401f 45%,#33261a);
+--btn-face:linear-gradient(180deg,#3b2f2f,#2a2122 55%,#201919);--btn-face-hi:linear-gradient(180deg,#5a2a2a,#431d1f 55%,#341618);
+--btn-info-rim:linear-gradient(180deg,#e9dfca,#75694f);--btn-info-face:linear-gradient(180deg,#38302a,#251f1b);
+--btn-danger-rim:linear-gradient(180deg,#ff8c80,#8c2a22);--btn-danger-face:linear-gradient(180deg,#1b0d0d,#120808);
+--hatch:repeating-linear-gradient(-45deg,#231c1c 0 4px,#1c1616 4px 8px);--hatch-rim:linear-gradient(180deg,#4a3a28,#2c221a);
+--key-face:linear-gradient(180deg,#4a3b39,#2c2322);--key-face-hi:linear-gradient(180deg,#5e3432,#3d1f1f);--key-edge:#120c0c;--key-edge-top:#a07c40;--key-ink:#f3e9d6;
+--tabs-fill:linear-gradient(180deg,#171112,#1f1819);--pop-fill:linear-gradient(180deg,#2b2122,#1a1314);--tip-fill:linear-gradient(180deg,#2b2021,#181112);
+--toast-fill:linear-gradient(180deg,rgba(46,34,34,.97),rgba(24,17,18,.97));--toast-edge:rgba(185,138,60,.6);--foot-fill:linear-gradient(180deg,#1b1415,#130e0f);
+--knob:linear-gradient(#b99a62,#6b4f28);--thumb:linear-gradient(#e6cd98,#a07c40);--thumb-edge:#0b0809;
+--c-charcoal:#141011;--c-void:#0b0809;--c-deep:#110d0e;--c-gunmetal:#403233;--c-steel:#756959;--c-amber:#e2ae45;--c-ice:#d9cdb6;
+--surface-0:rgba(11,8,9,.97);--surface-1:rgba(29,23,24,.96);--surface-2:rgba(39,32,33,.97);--surface-3:rgba(50,40,41,.94);--surface-4:rgba(64,50,51,.96);--surface-sunken:rgba(12,9,9,.94);
+--surface-hover:rgba(176,22,30,.20);--surface-select:rgba(226,174,69,.13);--surface-zebra:rgba(255,224,170,.03);--scrim:rgba(9,5,6,.72);
+--line-1:rgba(201,151,58,.15);--line-2:rgba(201,151,58,.30);--line-3:rgba(214,172,92,.5);--line-strong:rgba(230,205,152,.62);
+--head-fill:linear-gradient(180deg,rgba(138,16,24,.75),rgba(92,12,18,.45));
+--accent-edge:#a8792c;--accent-press:#a8792c;--info-soft:rgba(217,205,182,.12);--info-line:rgba(217,205,182,.45);--info-ink:#f4ecdb;--instrument-soft:rgba(217,205,182,.12);
+--hazard:var(--tb-key) 0 0/16px 9px repeat-x}
+
+/* The buttons that act: a crimson banner with a gold edge. */
+body.theme-v1:not(.menu-home):not(#tb) :is(.ui-btn--primary,.hud-act--primary,.m-go,.q-row__act>button,#march-go.is-ready):not(:disabled):not([aria-disabled=true]):not(.is-on):not([aria-pressed=true]){
+--text-inv:#fff1d2;--btn-primary-rim:linear-gradient(180deg,#f8d27c,#a8792c);--btn-primary-face:linear-gradient(180deg,#c5202a,#a3131c 50%,#7d0c14);--btn-primary-hi:linear-gradient(180deg,#e0323a,#bb1a23 50%,#940f18);
+--accent-fill:var(--btn-primary-face);--accent-fill-hover:var(--btn-primary-hi);--ui-face:var(--btn-primary-face);--ui-rim:var(--btn-primary-rim);text-shadow:0 1px 0 #3d0408}
+body.theme-v1:not(.menu-home):not(#tb) :is(.ui-btn--primary,.hud-act--primary,.m-go):not(:disabled):not([aria-disabled=true]):not(.is-on):not([aria-pressed=true]):hover{--ui-face:var(--btn-primary-hi)}
+
+/* Crimson heads over a Greek key. */
+body.theme-v1:not(.menu-home):not(#tb) :is(.vp-head,.ui-dialog__head){background:var(--tb-key) 0 100%/12px 6px repeat-x,linear-gradient(180deg,rgba(150,16,25,.85),rgba(74,9,14,.75))}
+body.theme-v1:not(.menu-home):not(#tb) .vp-head{background:var(--tb-key) 0 100%/12px 6px repeat-x,linear-gradient(90deg,rgba(150,16,25,.9),rgba(60,8,12,.8))}
+body.theme-v1:not(.menu-home):not(#tb) :is(.vp-head__k,.ui-dialog__sub,.vp-head__t small,.vp-head__s){color:#f0d9a8}
+/* The crest under the ship and colony tabs. */
+body.theme-v1:not(.menu-home):not(#tb) .vp-rail{background:url("crest.webp") 50% calc(100% - 14px)/46px auto no-repeat,var(--tabs-fill)}
+/* A lit backdrop, so the darker suits stand out in the recruit and equipment windows. */
+body.theme-v1:not(.menu-home):not(#tb) .lo-v3 .lo-well{background:radial-gradient(ellipse 60% 62% at 50% 48%,#7d4a35 0,#4b2a24 45%,#1c1213 100%)}
+body.theme-v1:not(.menu-home):not(#tb) .m-crew .dz-row{background:linear-gradient(180deg,#2a2021,#1b1415)}

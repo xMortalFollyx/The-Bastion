@@ -11,6 +11,9 @@ WHAT YOU GET
 - The spatha: a powered sword at every hip. When the magazines run dry, your Dropnauts draw it instead of a pistol and charge.
 - The Kestrel as a black bireme with a bronze ram. Its oars row through the sky and are pulled in when it lands.
 - Your megaship, the Bulwark, as a great war galley: rows of oars, red-roofed towers, a lighthouse, a ram and a curling stern. It grows as you build, and towers and roofs fold away when you look inside.
+- Every structure you can build, in Greco-Roman style: marble walls, columns, red tiled roofs and bronze pediments for the colony, black basalt and shields for the defences.
+- A Bastion interface: basalt and bronze panels, crimson banners and a Greek key.
+- The recruit window shows each Spartan in full armour with the gun you pick.
 - A Bastion title screen, with your leaders on guard as drop pods come down.
 - Heroic male and female voices.
 - 16 original Greek and Spartan pieces of music, from a quiet lyre at dawn to shield-wall war drums.

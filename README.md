@@ -50,6 +50,12 @@ In co-op, everyone should have the same version of the mod, because the spatha c
 
 What changed in each version is in [CHANGELOG.md](thebastion.mod/CHANGELOG.md).
 
+## Structures and interface
+
+Every structure you can build has a Bastion model: marble, columns, red tiles and bronze pediments for the colony, black
+basalt with shields for the defences. They keep the size, footprint, doors and price of the originals. The game's menus
+and panels wear black, bronze and crimson. Friend, foe and warning colours, and the colour-blind setting, are unchanged.
+
 ## Install
 
 1. Put the `thebastion.mod` folder in the mods folder (Main menu > Mods > Open mods folder). Keep that exact folder
@@ -89,6 +95,7 @@ DROPNAUTS and its name belong to KAL Foundry. This is an unofficial fan mod, not
 - `tools/title/`: working scripts for the title screen pictures.
 - `tools/voices/heroic.py`: the voice treatment. It needs the game's own recordings, which are not included.
 - `tools/voices/spatha.py`: makes the sword sounds.
+- `tools/figures/figures.js`: draws the full figures and guns in the recruit window.
 - `tools/release.py`: numbers a new update.
 - `tools/pack.py`: zips the mod with the version in the file name.
 - `tools/steam/picture.py`: makes the Steam picture, `thebastion.mod/preview.png`.

@@ -4,6 +4,10 @@ import { GAP, dub, hash, isFemale, namedLeader } from './people.js';
 // Names given on the New Campaign and recruit screens, before the soldier exists: original name -> leader name.
 export const promised = new Map();
 
+// What else to put right whenever a window with soldiers in it changes (the portraits).
+let after = null;
+export const onCards = run => { after = run; };
+
 function fitGap(api) {
   // The browser only mixes fonts whose weight and style match, so shadow each of the game's faces.
   const done = new Set();
@@ -71,19 +75,32 @@ export function leaderNames(api) {
       }
     }
   };
-  let queued = false;
-  new MutationObserver(() => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      if (globalThis.__bastionNames !== turn) return;
-      rename(document.querySelectorAll('.m-crew .dz-row'), new Set());
-      if (!mine(current?.campaign)) return;
+  // This runs as soon as the page changes and before the browser draws it. Any later and the game's own name and
+  // picture would show for a moment each time it refreshes a window, which it does several times a second.
+  const CARD = '.rc-desk,.rc-cand,.rc-card,.dz,.m-crew,.lo', FACE = '[data-portrait],[data-portrait-art],[data-lo-doll]';
+  const touches = r => {
+    const el = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+    if (r.type === 'attributes' || el?.closest(CARD)) return true;
+    for (const n of r.addedNodes) if (n.nodeType === 1 && (n.matches(FACE) || n.querySelector(FACE))) return true;
+    return false;
+  };
+  const settle = () => {
+    rename(document.querySelectorAll('.m-crew .dz-row'), new Set());
+    if (mine(current?.campaign)) {
       const cards = new Set([...document.querySelectorAll('[data-portrait^="c:"]')]
         .map(p => p.closest('.rc-desk, .rc-cand, .rc-card, .dz')).filter(card => card && !card.closest('.m-crew')));
       // Every window showing this recruit must agree, so each starts from the same squad list.
       for (const card of cards) rename([card], new Set((current.squad || []).map(u => u?.name)));
-    });
-  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+    after?.();
+  };
+  const watcher = new MutationObserver(records => {
+    if (globalThis.__bastionNames !== turn) return watcher.disconnect();
+    if (!records.some(touches)) return;
+    settle();
+    watcher.takeRecords(); // our own changes need no second look
+  });
+  watcher.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true,
+    attributeFilter: ['data-portrait', 'data-portrait-art', 'data-lo-doll', 'data-bastion', 'data-tb-figure'] });
+  settle();
 }

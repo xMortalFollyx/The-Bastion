@@ -2,6 +2,14 @@
 
 Newest first. The version is also shown on the title screen, under the logo.
 
+## Update 7: version 1.5.0 (2026-12-22)
+
+- Every structure you can build now has a Greco-Roman Bastion model: marble walls, columns, red tiled roofs and bronze pediments for the colony, black basalt and shields for the defences. Sizes, footprints and prices are unchanged.
+- The small things around a colony, such as benches, tanks, sheds and stalls, wear the same colours.
+- A Bastion interface: basalt and bronze panels, crimson banners and a Greek key. Friend, foe and warning colours stay as they were.
+- Fixed: portraits and leader names in the recruit window flickered between the game's own and the mod's.
+- Fixed: the recruit and equipment windows showed the game's own soldier. They now show the Spartan you are hiring, in their own suit, holding the gun you picked.
+
 ## Update 6: version 1.4.0 (2026-12-22)
 
 - The MSV Bulwark is a Bastion war galley: rows of oars, red-roofed towers, a lighthouse, a scrolled prow with the bow cannon as its ram, and a curling stern.
