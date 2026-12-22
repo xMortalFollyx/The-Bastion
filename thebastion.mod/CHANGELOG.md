@@ -2,6 +2,12 @@
 
 Newest first. The version is also shown on the title screen, under the logo.
 
+## Update 6: version 1.4.0 (2026-12-22)
+
+- The MSV Bulwark is a Bastion war galley: rows of oars, red-roofed towers, a lighthouse, a scrolled prow with the bow cannon as its ram, and a curling stern.
+- The galley grows with the ship and leaves room for pods, dock arms, rings and outside modules. Towers and roofs fold away when you look at a room or build.
+- The ship on the galaxy map matches.
+
 ## Update 5: version 1.3.1 (2026-12-22)
 
 - The version number is on the title screen.

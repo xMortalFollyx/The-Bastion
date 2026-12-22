@@ -5,6 +5,7 @@ equipment, classes, health and prices are the base game's own.
 
 ![Title screen](docs/title.jpg)
 ![Squad in game](docs/squad.jpg)
+![The Bulwark as a war galley](docs/bulwark.jpg)
 ![The Kestrel as a bireme](docs/kestrel.jpg)
 ![The spatha](docs/spatha.jpg)
 ![Drop Leaders](docs/leaders-1.jpg)
@@ -21,6 +22,9 @@ equipment, classes, health and prices are the base game's own.
   they go back to their gun. Your own orders come first, and nobody charges on hold fire.
 - **The Kestrel is a bireme:** black hull, bronze ram, shields along the rail and the Bastion helmet on sail, deck and
   doors. Two banks of glowing oars row through the sky, and are pulled in when it lands. Its performance is unchanged.
+- **The Bulwark is a war galley:** rows of oars, red-roofed towers with furled sails, a lighthouse, a scrolled prow with the bow
+  cannon as its ram, and a curling stern with the Bastion crest. It is built around the real ship, so rooms, building and
+  docking work as before. It grows with every section, and towers and roofs fold away when you look inside.
 - **Title screen:** the leaders on guard under the Bastion emblem, with drop pods coming down. It is marked "A DROPNAUTS
   MOD" in honour of KAL Foundry's game. Every button works and sits in the same place in the list.
 - **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo.

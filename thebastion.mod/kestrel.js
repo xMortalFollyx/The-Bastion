@@ -10,7 +10,7 @@ function shape(part, f) {
   part.computeVertexNormals();
 }
 // A box whose cross-section changes along x: h0/d0 at x0 to h1/d1 at x1, its floor rising by "rise".
-function loft(P, tile, x0, x1, y, h0, d0, h1, d1, rise = 0, tuck = .62) {
+export function loft(P, tile, x0, x1, y, h0, d0, h1, d1, rise = 0, tuck = .62) {
   const part = P.box(tile, Math.abs(x1 - x0), 1, 1, (x0 + x1) / 2, 0, 0);
   shape(part, (px, py, pz) => {
     const t = (px - x0) / (x1 - x0), k = py > .5 ? 1 : 0, h = h0 + (h1 - h0) * t, d = d0 + (d1 - d0) * t;
