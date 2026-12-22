@@ -1,0 +1,144 @@
+{
+ "id": "thebastion.mod:aspis",
+ "name": "Aspis",
+ "origin": [
+  0,
+  0
+ ],
+ "tiles": {
+  "bronze": {
+   "color": "#c8922e",
+   "mat": "metal"
+  },
+  "dark": {
+   "color": "#23262f",
+   "mat": "metal"
+  },
+  "red": {
+   "color": "#a3161b",
+   "mat": "painted"
+  },
+  "glow": {
+   "color": "#ff4a34",
+   "mat": "painted"
+  },
+  "wood": {
+   "color": "#5b3a22",
+   "mat": "painted"
+  }
+ },
+ "parts": [
+  {
+   "op": "cyl",
+   "tile": "bronze",
+   "r": 0.42,
+   "h": 0.03,
+   "x": 0,
+   "y": 0.42,
+   "z": 0,
+   "center": true,
+   "rx": 1.5708,
+   "seg": 20
+  },
+  {
+   "op": "cyl",
+   "tile": "red",
+   "r": 0.3696,
+   "h": 0.035,
+   "x": 0,
+   "y": 0.42,
+   "z": 0.012,
+   "center": true,
+   "rx": 1.5708,
+   "seg": 20
+  },
+  {
+   "op": "cyl",
+   "tile": "glow",
+   "r": 0.3318,
+   "h": 0.037,
+   "x": 0,
+   "y": 0.42,
+   "z": 0.013,
+   "center": true,
+   "rx": 1.5708,
+   "seg": 20
+  },
+  {
+   "op": "cyl",
+   "tile": "dark",
+   "r": 0.3213,
+   "h": 0.045,
+   "x": 0,
+   "y": 0.42,
+   "z": 0.016,
+   "center": true,
+   "rx": 1.5708,
+   "seg": 20
+  },
+  {
+   "op": "box",
+   "tile": "bronze",
+   "w": 0.07,
+   "h": 0.42,
+   "d": 0.03,
+   "x": 0.085,
+   "y": 0.41,
+   "z": 0.045,
+   "center": true,
+   "rz": 0.42
+  },
+  {
+   "op": "box",
+   "tile": "bronze",
+   "w": 0.07,
+   "h": 0.42,
+   "d": 0.03,
+   "x": -0.085,
+   "y": 0.41,
+   "z": 0.045,
+   "center": true,
+   "rz": -0.42
+  },
+  {
+   "op": "cyl",
+   "tile": "wood",
+   "r": 0.378,
+   "h": 0.02,
+   "x": 0,
+   "y": 0.42,
+   "z": -0.018,
+   "center": true,
+   "rx": 1.5708,
+   "seg": 16
+  },
+  {
+   "op": "box",
+   "tile": "bronze",
+   "w": 0.05,
+   "h": 0.3,
+   "d": 0.03,
+   "x": 0,
+   "y": 0.42,
+   "z": -0.045,
+   "center": true
+  }
+ ],
+ "hand": {
+  "grip": [
+   0,
+   0.42,
+   0
+  ],
+  "fore": [
+   0.05,
+   0.42,
+   0
+  ],
+  "muzzle": [
+   0.1,
+   0.42,
+   0
+  ]
+ }
+}

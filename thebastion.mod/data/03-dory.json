@@ -1,0 +1,33 @@
+{
+ "//": "The spear a colony's Ground Forces start with. militia.js hands it out; any gun they are issued later replaces it.",
+ "table": "WDEF",
+ "add": {
+  "thebastion.mod:dory": {
+   "cls": "melee",
+   "prop": "thebastion.mod:dory",
+   "eff": 2.8,
+   "range": 2.8,
+   "dmg": 85,
+   "matDmg": 18,
+   "ap": 5,
+   "acc": 0.92,
+   "modes": [
+    "single"
+   ],
+   "mode": "single",
+   "rof": 0.85,
+   "cdSingle": 0.85,
+   "gap": 0.9,
+   "burstN": 1,
+   "autoN": [
+    1,
+    1
+   ],
+   "recoil": 0,
+   "recover": 3,
+   "supp": 0.2,
+   "suppR": 0,
+   "pen": 0
+  }
+ }
+}

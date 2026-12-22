@@ -58,3 +58,19 @@ export function dub(original, female, taken) {
   while (taken.has(name)) name += '\u200b';
   return name;
 }
+
+// The soldiers a colony hires at home: the game marks them as Ground Forces.
+export const groundForce = u => !!u && !!u.groundForces && !u.civilian && !u.isVehicle;
+export const militiaStyle = u => 'militia_' + (1 + (Number.isInteger(u.militiaIndex) && u.militiaIndex >= 0 ? u.militiaIndex : hash(u.name) >>> 5) % 4);
+
+// Everyone else on the player's side who has a human body: citizens, colonists and rescued people in robes; patrols, guards
+// and aircrew in the hoplites' armour. Hostile people keep the game's own look, so friend and foe stay easy to tell apart.
+// Citizens' names are mostly nicknames, so half of those that say nothing are women.
+const HERS = new Set('Etta Mags Lark Wren Ines Junia Nell Tilda Bess Hettie Opal Pearl Ruth Rosa June May Ivy Hazel Edie Dot Cass Cora Della Effie Flo Gwen Ida Josie Kit Lottie Maeve Nettie Olive Posy Roz Sal Tansy Una Vi Willa Marta Greta'.split(' '));
+const woman = (u, n) => { const first = String(u.name || '').trim().split(/\s+/)[0]; return isFemale(u) || HERS.has(first) || !MALE.has(first) && !!(n & 64); };
+export function townStyle(u) {
+  if (!u?.look || u.side !== 'friendly' || u.isVehicle || u.isDrone || groundForce(u) || !['civ', 'dropnaut', 'militia'].includes(u.look.kind)) return null;
+  const n = (u.look.seed ?? hash(u.name)) >>> 5;
+  if (u.civilian || u.colonist) { const k = 1 + n % 4; return 'citizen_' + (woman(u, n) ? 'f' + k : 'm' + (u.kid && k % 2 === 0 ? k - 1 : k)); }   // no beards on children
+  return 'militia_' + (n & 64 ? 3 : 1);
+}

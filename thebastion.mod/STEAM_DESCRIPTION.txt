@@ -9,6 +9,10 @@ WHAT YOU GET
 - Named leaders, each with their own armour and portrait: MortalFolly, Altius, Hesiod, Bexerk, Lord_Zhou, Lazy, Xeno, Yuki and Saturocat.
 - Spartan Leaders, male and female, in steel and crimson.
 - The spatha: a powered sword at every hip. When the magazines run dry, your Dropnauts draw it instead of a pistol and charge.
+- Ground Forces as hoplites. They start with a spear and shield instead of a rifle, and you can still issue them guns.
+- Citizens in white robes and coloured cloaks. Friendly patrols and guards in bronze and linen.
+- The Kite as a trireme with three banks of oars.
+- Drop pods shaped like giant Spartan helmets, and a hooded wagon for an ambulance.
 - The Kestrel as a black bireme with a bronze ram. Its oars row through the sky and are pulled in when it lands.
 - Your megaship, the Bulwark, as a great war galley: rows of oars, red-roofed towers, a lighthouse, a ram and a curling stern. It grows as you build, and towers and roofs fold away when you look inside.
 - Every structure you can build, in Greco-Roman style: marble walls, columns, red tiled roofs and bronze pediments for the colony, black basalt and shields for the defences.
@@ -28,7 +32,7 @@ GOOD TO KNOW
 - Leader names appear in campaigns you start with the mod on.
 - Rename a leader to a name on the list and they put on that armour.
 - Your own orders always come before a charge, and nobody charges on hold fire.
-- Friendly patrols, Ground Forces, colonists, enemies and other vehicles keep their normal look.
+- Enemies, the walk-on crowds of the big towns, the crew aboard the ship and other vehicles keep their normal look.
 - In co-op, everyone should have the same version of the mod.
 
 VERSION

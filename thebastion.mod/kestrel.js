@@ -4,7 +4,7 @@
 // weapon mounts and landing pads all still line up. Performance is unchanged.
 const HALF = Math.PI / 2;
 
-function shape(part, f) {
+export function shape(part, f) {
   const p = part.attributes.position;
   for (let i = 0; i < p.count; i++) p.setXYZ(i, ...f(p.getX(i), p.getY(i), p.getZ(i)));
   part.computeVertexNormals();
@@ -19,7 +19,7 @@ export function loft(P, tile, x0, x1, y, h0, d0, h1, d1, rise = 0, tuck = .62) {
   return part;
 }
 
-async function emblem(api) {
+export async function emblem(api) {
   const image = new Image();
   image.crossOrigin = 'anonymous';
   image.src = api.url + 'title/emblem.png';
@@ -75,7 +75,7 @@ function oar(P, T, bank, place = null, lit = null) {
   if (place) for (const part of parts) shape(part, place);
 }
 // Where an oar is: "turn" swings the blade toward the bow, "dip" lowers it, "twist" feathers it, "ship" slides it inboard.
-function oarMatrix(o, turn, dip, twist, ship, out = [], at = 0) {
+export function oarMatrix(o, turn, dip, twist, ship, out = [], at = 0) {
   const a = (o.s > 0 ? 0 : Math.PI) + turn * o.s, ca = Math.cos(a), sa = Math.sin(a), cd = Math.cos(dip), sd = Math.sin(dip);
   const ct = Math.cos(twist * o.s), st = Math.sin(twist * o.s);
   const Z = [sa * cd, -sd, ca * cd], X0 = [ca, 0, -sa], Y0 = [sa * sd, cd, ca * sd];
@@ -169,32 +169,36 @@ function ramp(P, art) {
 
 // ---- The crew at the oars: rowing in the air, oars pulled in on the ground.
 const smooth = k => k * k * (3 - 2 * k);
-async function rowers(api) {
+// Each ship: { body, banks: [{ oar, glow, light, slope, ship }], oars: [{ s, bank, i, x, y, z }] }, by the id of its hull.
+const fleet = new Map();
+export const crewShip = (hull, plan) => fleet.set(hull, plan);
+export async function rowers(api) {
   const urls = [...document.querySelectorAll('script[type="module"][src],link[rel="modulepreload"]')].map(e => e.src || e.href)
     .concat(performance.getEntriesByType('resource').map(e => e.name));
   const boot = urls.find(u => /\/assets\/boot-[\w-]+\.js(\?|$)/.test(u));
   const forge = boot && Object.values(await import(boot)).find(p => p && typeof p === 'object' && typeof p.propMesh === 'function' && typeof p.recipeReady === 'function');
-  if (!forge) return api.warn('kestrel: this version of the game is not supported yet; the oars stay still');
-  const turn = globalThis.__bastionRowers = {}, HULL = api.id + ':kestrelHull';
+  if (!forge) return api.warn('ships: this version of the game is not supported yet; the oars stay still');
+  const turn = globalThis.__bastionRowers = {};
   const live = () => globalThis.__bastionRowers === turn;
   let crews = [], Many = null, look = 0;
 
   const find = (o, depth, found) => {
     if (o.isInstancedMesh) Many ||= o.constructor;
-    if (o.userData?.propId === HULL) { found.push(o); return; }
+    if (fleet.has(o.userData?.propId)) { found.push(o); return; }
     if (depth) for (const c of o.children) find(c, depth - 1, found);
   };
   // Swap the hull with its fixed oars for one without, and put moving oars in its place.
   function man(group) {
     if (group.userData.bastionOars || group.userData.glbReady || !group.children.length) return;
     group.userData.bastionOars = true;
-    const old = [...group.children], body = forge.propMesh(api.id + ':kestrelBody');
-    const banks = [0, 1].map(bank => {
-      const one = forge.propMesh(api.id + ':kestrelOar' + bank), many = new Many(one.geometry, one.material, OARS.length / 2);
+    const plan = fleet.get(group.userData.propId), old = [...group.children], body = forge.propMesh(plan.body);
+    const banks = plan.banks.map((kind, bank) => {
+      const one = forge.propMesh(kind.oar), many = new Many(one.geometry, one.material, plan.oars.filter(o => o.bank === bank).length);
       many.castShadow = many.receiveShadow = true; many.frustumCulled = false; many.name = 'bastion-oars';
+      if (!kind.glow) return many;
       // The glowing strips again, lit from within so they show at night. They share the oars' positions.
-      const strip = forge.propMesh(api.id + ':kestrelGlow' + bank), paint = strip.material.clone();
-      paint.map = null; paint.color.setHex(0); paint.emissive?.setHex(bank ? 0x5fb2ff : 0xff3a24);
+      const strip = forge.propMesh(kind.glow), paint = strip.material.clone();
+      paint.map = null; paint.color.setHex(0); paint.emissive?.setHex(kind.light);
       const glow = new Many(strip.geometry, paint, many.count);
       glow.instanceMatrix = many.instanceMatrix; glow.frustumCulled = false; glow.name = 'bastion-oar-glow';
       group.add(glow);
@@ -202,15 +206,15 @@ async function rowers(api) {
     });
     for (const o of old) o.visible = false;
     group.add(body, ...banks);
-    const crew = { group, banks, phase: Math.random() * 6, ship: 1, still: 9, last: null };
+    const crew = { group, plan, banks, phase: Math.random() * 6, ship: 1, still: 9, last: null };
     pose(crew); crews.push(crew);
   }
   function pose(crew) {
-    const out = 1 - smooth(crew.ship), at = [0, 0];
-    for (const o of OARS) {
-      const f = crew.phase - o.bank * .45 - o.i * .07, pull = Math.max(0, Math.sin(f));
-      oarMatrix(o, out * (.46 * Math.cos(f) - .08), .1 + out * (SLOPE[o.bank] - .1 + .17 * Math.sin(f)), out * 1.1 * smooth(pull),
-        (1 - out) * SHIP[o.bank], crew.banks[o.bank].instanceMatrix.array, 16 * at[o.bank]++);
+    const out = 1 - smooth(crew.ship), at = crew.banks.map(() => 0);
+    for (const o of crew.plan.oars) {
+      const k = crew.plan.banks[o.bank], f = crew.phase - o.bank * .45 - o.i * .07, pull = Math.max(0, Math.sin(f));
+      oarMatrix(o, out * (.46 * Math.cos(f) - .08), .1 + out * (k.slope - .1 + .17 * Math.sin(f)), out * 1.1 * smooth(pull),
+        (1 - out) * k.ship, crew.banks[o.bank].instanceMatrix.array, 16 * at[o.bank]++);
     }
     for (const b of crew.banks) b.instanceMatrix.needsUpdate = true;
   }
@@ -252,11 +256,11 @@ export async function bastionKestrel(api) {
   for (const bank of [0, 1]) api.registerRecipe(api.id + ':kestrelGlow' + bank, { bbox: [.4, .2, 3.8], build: P => { P.origin = [0, 0]; oar(P, paints(P, art, false), bank, null, true); } });
   api.registerRecipe(api.id + ':kestrelRamp', { build: P => ramp(P, art) });
   api.registerRecipe(api.id + ':kestrelWreck', { build: P => hull(P, art, true) });
+  crewShip(api.id + ':kestrelHull', { body: api.id + ':kestrelBody', oars: OARS, banks: [0, 1].map(b => ({ oar: api.id + ':kestrelOar' + b, glow: api.id + ':kestrelGlow' + b, light: b ? 0x5fb2ff : 0xff3a24, slope: SLOPE[b], ship: SHIP[b] })) });
   api.patchTable({ table: 'CRAFT', patch: { kestrel: {
     prop: api.id + ':kestrelHull', ramp: api.id + ':kestrelRamp', wreck: api.id + ':kestrelWreck'
   } } });
   const css = document.createElement('style');
   css.textContent = ['iso', 'top'].map(view => 'img[src*="vdeck/kestrel-' + view + '.png"]{content:url("' + api.url + 'portraits/kestrel-' + view + '.png")}').join('\n');
   document.head.append(css);
-  await rowers(api);
 }

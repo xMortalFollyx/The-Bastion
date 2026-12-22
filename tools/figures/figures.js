@@ -16,7 +16,7 @@ window.figures=async function(cast,guns,o){
  const add=(p,g,c,at,rot,gl)=>{const m=new Mesh(g,mat(c,gl));m.position.set(...at);if(rot)m.rotation.set(...rot);m.castShadow=m.receiveShadow=true;p.add(m);return m};
  const rod=(p,a,b,ra,rb,c,n=10)=>{const d=b.map((v,i)=>v-a[i]),l=Math.hypot(...d);const m=add(p,new Cyl(rb,ra,l,n),c,a.map((v,i)=>(v+b[i])/2));m.quaternion.setFromUnitVectors(new m.position.constructor(0,1,0),new m.position.constructor(...d.map(v=>v/l)));return m};
  const t=__api.getTable('OUTFITS'),R=Object.keys(t).filter(k=>t[k].squad?.includes('dropnaut'));
- const look=i=>{const n=R.indexOf('bastion.stage:'+i);for(let h=0;h<5;h++)for(let q=0;q<5;q++)if((h*3+q)%R.length===n)return{seed:1,kind:'dropnaut',h:1,w:1,skin:0,hair:h,tint:q,cloth:0,head:0,gear:0}};
+ const look=i=>{const n=R.indexOf('bastion.stage:'+i);for(let h=0;h<8;h++)for(let q=0;q<5;q++)if((h*3+q)%R.length===n)return{seed:1,kind:'dropnaut',h:1,w:1,skin:0,hair:h,tint:q,cloth:0,head:0,gear:0}};
  const H=game.HANDS,hh=H?.has,rg=game.ARMS?.rig;if(H)H.has=()=>true;if(game.ARMS)game.ARMS.rig=true;
 
  const forge=parts.find(p=>typeof p.propMesh==='function'&&typeof p.registerRecipe==='function');await forge.ensureAllRecipes?.();
@@ -24,7 +24,7 @@ window.figures=async function(cast,guns,o){
  const out={};
  const person=it=>{const u={id:1,name:'x',role:'medic',side:'friendly',look:look(it.o),pos:{x:0,y:0,z:0},yaw:0,body:{},mesh:new Grp()};
   u.mesh.position.set(0,0,0);game.setBody(u,'',{scene:s});const g=u.mesh;g.traverse(m=>{if(m.isMesh&&m.type==='Mesh')Mesh??=m.constructor;if(m.isMesh)m.castShadow=m.receiveShadow=true});s.add(g);return g};
- const arms=(g,it)=>{const A='#16181f',H='#23262f',grip=[-.15,1.0,.27],fore=[.19,1.10,.31];
+ const arms=(g,it)=>{const A=it.arm||'#16181f',H=it.arm||'#23262f',grip=[-.15,1.0,.27],fore=[.19,1.10,.31];
   rod(g,[-.27,1.29,0],[-.40,1.03,.05],.074,.064,it.metal);rod(g,[-.40,1.03,.05],grip,.06,.048,A);rod(g,[-.385,1.06,.08],[-.25,1.02,.2],.069,.058,it.trim);add(g,new Box(.085,.1,.09),H,grip);
   rod(g,[.27,1.29,0],[.40,1.05,.08],.074,.064,it.metal);rod(g,[.40,1.05,.08],fore,.06,.048,A);rod(g,[.385,1.055,.11],[.28,1.08,.22],.069,.058,it.trim);add(g,new Box(.1,.08,.09),H,fore);
   // the spatha at the hip

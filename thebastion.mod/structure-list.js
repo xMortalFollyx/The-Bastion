@@ -54,14 +54,9 @@ export const NAMES = {
  "powerStation": "colonyPowerStation",
  "nuclearPlant": "colonyNuclearPlant",
  "fence": "fobFence",
- "floodlight": "fobFloodlight",
- "lampPost": "fobLampPost",
  "postNetStack": "postCargoNetStack",
  "postPackStation": "postPackingStation",
  "postPallet": "fobSupplyPallet",
- "bollardLight": "colLBollard",
- "stringLights": "colLStringLights",
- "lightTower": "colLLightTower",
  "searchlight": "fobSearchlight",
  "cottage": "colonyCottage",
  "apartmentBlock": "colonyApartment",
@@ -347,3 +342,9 @@ export const SMALL = {
  "colJCrateDebris": "colJCrateDebris",
  "colJPipeStack": "colJPipeStack"
 };
+// Models the game puts down by itself, with no list of its own to change: pods.js swaps them in.
+// The lamps are here too: the game only knows where their light belongs while they keep their own names.
+export const LAMPS = ['floodlight', 'lampPost', 'bollardLight', 'stringLights', 'lightTower'];
+export const LOOSE = ['assaultDropPod', 'dropPod', 'dropEscapePod', 'fobGardenBeds', 'fobFloodlight', 'fobLampPost', 'colLBollard', 'colLStringLights', 'colLLightTower'];
+// Vehicles the game drives about a colony by itself.
+export const CARTS = ['decoAmbulance'];

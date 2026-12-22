@@ -19,6 +19,13 @@ equipment, classes, health and prices are the base game's own.
   docking work as before. It grows with every section, and towers and roofs fold away when you look inside.
 - **Title screen:** the leaders on guard under the Bastion emblem, with drop pods coming down. It is marked "A DROPNAUTS
   MOD" in honour of KAL Foundry's game. Every button works and sits in the same place in the list.
+- **Ground Forces are hoplites:** four suits, bronze and linen or bronze and a crimson robe. They start with a spear and a
+  round shield, charge enemies within 26 metres (9 when told to hold), and take half damage from the front while the
+  shield is up. Any gun you issue replaces the spear, and the shield goes on the back.
+- **Citizens wear robes:** white tunics and gowns with gold hems and coloured cloaks. Friendly patrols, guards and rescued
+  aircrew wear the hoplites' armour with their own guns.
+- **The Kite is a trireme:** timber hull, bronze ram, painted eyes, white sail and three banks of oars that row in flight.
+- **Drop pods** are giant Spartan helmets; supply and escape pods match. The colony ambulance is a hooded wagon.
 - **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo. The Kestrel's pilot and the strike pilots are Spartans too, over a helmet radio.
 - **Music:** 16 original pieces and 6 short cues for lyre, aulos, war horns, men's choir, war drums and shields, in Greek
   modes and metres. They replace all of the game's own music.
@@ -36,9 +43,9 @@ equipment, classes, health and prices are the base game's own.
 | Saturocat | gold, cat ears | pink | white and pink |
 | Spartan Leader | steel, gold laurel | crimson | crimson |
 
-Friendly patrols, Ground Forces, colonists, enemies and other vehicles keep the base game's look, and their pistols.
+Enemies, the walk-on crowds of the big towns, the crew aboard the ship and other vehicles keep the base game's look.
 
-In co-op, everyone should have the same version of the mod, because the spatha changes combat.
+In co-op, everyone should have the same version of the mod, because the spatha and the spear change combat.
 
 What changed in each version is in `CHANGELOG.md`.
 

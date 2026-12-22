@@ -1,7 +1,7 @@
 // Armour by person. The game deals squad outfits out at random, so this checks every Dropnaut: Drop Leaders always wear
-// their own suit, everyone else in the squad the Bastion helmet, and male and female each have their own cut. People who
-// only look like Dropnauts, such as friendly patrols, keep the game's own armour.
-import { isFemale, leaderStyle } from './people.js';
+// their own suit, everyone else in the squad the Bastion helmet, and male and female each have their own cut. A
+// colony's Ground Forces, patrols and guards are hoplites in lighter kit, and citizens wear robes.
+import { groundForce, isFemale, leaderStyle, militiaStyle, townStyle } from './people.js';
 
 // Arms only move once the game's combat module has loaded. A body built before that has its arms fixed in one
 // pose, and the game keeps such a body for everyone who looks the same. So never build one early, and if any
@@ -70,20 +70,29 @@ export async function bastionArmour(api) {
   if (others.length) for (let i = 0; i < 7 * FIRST; i++) deck[i] = others[i % others.length];
   dealt.dropnaut = deck;
 
-  const suitFor = u => api.id + ':' + (u.role === 'leader' ? 'leader_' + leaderStyle(u) : isFemale(u) ? 'trooperF' : 'trooper');
+  const suitFor = u => api.id + ':' + (groundForce(u) ? militiaStyle(u) : !team.has(u) ? townStyle(u) : u.role === 'leader' ? 'leader_' + leaderStyle(u) : isFemale(u) ? 'trooperF' : 'trooper');
+  let team = new Set();                        // the player's own squad, by the last look at it
   function dress(u, world) {
     const l = u?.look;
-    if (!l || l.kind !== 'dropnaut' || u.side !== 'friendly') return;
+    if (!l || u.side !== 'friendly' || (team.has(u) && l.kind !== 'dropnaut')) return;
     const head = heads[suitFor(u)];
-    if (!head || l.head === head) return;
-    u.look = { ...l, skin: 0, hair: 0, cloth: 0, tint: 0, head };
-    if (u.body && u.mesh) rebuild(game, u, world);
+    if (!head || (l.head === head && l.kind === 'dropnaut')) return;
+    u.look = { ...l, kind: 'dropnaut', skin: 0, hair: 0, cloth: 0, tint: 0, head };
+    if (!u.body || !u.mesh) return;
+    rebuild(game, u, world);
+    if (u.kid) u.mesh.scale.multiplyScalar(.75);     // the game makes its children this size
+    return true;
   }
 
   let current = null;
   const inspect = world => {
     if (globalThis.__bastionArmour !== turn || !movingArms(game)) return;
-    for (const u of world?.squad || []) dress(u, world);
+    if (!world) return;
+    team = new Set(world.squad || []);
+    for (const u of team) dress(u, world);
+    // A town can have a hundred people: a few at a time
+    let few = 12;
+    for (const u of world.units || []) if (!team.has(u) && u.body?.legL && !u.dead && few > 0 && dress(u, world)) few--;
     thaw(game, world);
   };
   api.registerSystem({ name: 'armour', every: 0.25,

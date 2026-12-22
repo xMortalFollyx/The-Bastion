@@ -2,6 +2,18 @@
 
 Newest first. The version is also shown on the title screen, under the logo.
 
+## Update 9: version 1.6.0 (2026-12-22)
+
+- Ground Forces are hoplites, in four suits. They start with a spear and shield instead of a rifle, charge enemies who come near and take half damage from the front. Guns you issue them replace the spear.
+- Soldiers you already hired who still carry the standard rifle get the spear once, too.
+- Citizens wear robes, and friendly patrols, guards and rescued aircrew wear bronze and linen.
+- The Kite is a trireme with three banks of oars that row in flight.
+- Drop pods are giant Spartan helmets. Supply pods and escape pods match.
+- New models for every turret, the farms, the garden and the salvage and smelting buildings.
+- The colony ambulance is a hooded wagon.
+- Fixed: Dropnauts called away from a salvage or ore claim could run about with the digging pick in their hands.
+- Fixed: lamp posts, floodlights and light towers showed a yellow block at night, and the extractor showed pale panels.
+
 ## Update 8: version 1.5.1 (2026-12-22)
 
 - The Kestrel's pilot and the strike pilots now speak in the Spartan voice, over a helmet radio: all 28 of their lines.

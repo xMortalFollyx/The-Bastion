@@ -211,6 +211,96 @@ def trooper(female):
     c = dict(STEEL); c['paint'] = {'cloth': '#1b1e24', 'legs': '#0f1115', 'vest': c['metal'], 'belt': '#0f1115', 'boots': c['deep'], 'eyes': '#050608', 'marks': c['metal'], 'skin': '#1b1e24'}
     return suit('Bastion spartan' + (' (female)' if female else ''), c, trooper_head(), trooper_torso(female), trooper_leg())
 
+# ---------------------------------------------------------------- Ground Forces: a colony's own hoplites, in lighter kit
+MILITIA = dict(bronze='#c8922e', shine='#eebb55', deep='#7d5518', linen='#e9e1cd', red='#a3161b', red2='#741014', iron='#23262f', sole='#4b3020', void='#0a0b0e', glow='#ff3a24')
+
+def bare_leg(skin, greaves):
+    c = MILITIA
+    leg = [part('cyl', skin, [.080, .34, .084], [0, -.20, 0]), part('ball', skin, [.066, .060, .066], [0, -.385, .008])]
+    if greaves: leg += [part('cyl', c['bronze'], [.088, .300, .094], [0, -.565, .006]), part('ball', c['shine'], [.070, .072, .054], [0, -.405, .058]), part('box', c['shine'], [.028, .280, .026], [0, -.565, .098]), part('cyl', c['deep'], [.092, .020, .098], [0, -.700, .006])]
+    else: leg += [part('ball', skin, [.074, .150, .080], [0, -.530, -.008]), part('cyl', skin, [.052, .180, .058], [0, -.650, 0])] + [part('cyl', c['sole'], [.062 + i * .006, .016, .068 + i * .006], [0, -.700 + i * .055, 0]) for i in range(3)]
+    return leg + [part('box', skin, [.098, .050, .205], [0, -.768, .040]), part('box', c['sole'], [.112, .034, .235], [0, -.803, .040]), part('box', c['sole'], [.114, .058, .028], [0, -.764, .080])]
+
+def hoplite(skin, tunic):
+    """After the mercenary hoplite: crested bronze helmet, white linothorax edged in red, bronze greaves."""
+    c = MILITIA
+    h = [part('ball', c['bronze'], [.150, .170, .172], [0, .718, -.012]), part('cyl', c['bronze'], [.147, .140, .160], [0, .645, -.014]), part('box', c['void'], [.205, .200, .050], [0, .650, .132]),
+         part('box', c['shine'], [.230, .026, .050], [0, .757, .142], [-.12, 0, 0]), part('box', c['shine'], [.026, .120, .036], [0, .692, .172], [-.06, 0, 0]), part('frus', c['deep'], [.172, .040, .182], [0, .572, -.022]), part('cyl', skin, [.066, .07, .066], [0, .545, 0])]
+    for s in (-1, 1): h += [part('box', c['bronze'], [.074, .200, .100], [s * .100, .628, .122], [0, s * .42, 0]), part('box', c['glow'], [.052, .020, .014], [s * .054, .694, .160], [0, s * .12, s * .16], True)]
+    h += arc(c['linen'], .158, 50, -112, 7, .046, .040, two=c['iron']) + arc(c['red'], .194, 58, -120, 8, .050, .115, grow=[.9, 1.15, 1.25, 1.2, 1.1, 1, .9, .75], two=c['red2'])
+    t = [part('cyl', c['linen'], [.196, .250, .138], [0, .370, 0]), part('cyl', c['linen'], [.178, .19, .128], [0, .190, 0]), part('cyl', c['red'], [.182, .030, .132], [0, .285, 0]), part('cyl', c['red'], [.186, .044, .136], [0, .105, 0]), part('cyl', c['bronze'], [.182, .026, .132], [0, .142, 0]),
+         part('cyl', c['deep'], [.112, .040, .106], [0, .505, 0]), part('ball', c['shine'], [.036, .036, .018], [0, .390, .146]), part('gem', c['glow'], [.014, .014, .010], [0, .390, .166], glow=True)]
+    for s in (-1, 1):
+        t += [part('box', c['linen'], [.098, .034, .270], [s * .150, .502, -.004], [0, 0, s * -.16]), part('box', c['linen'], [.092, .150, .030], [s * .118, .425, .140], [-.10, s * .10, 0]), part('box', c['red'], [.096, .022, .034], [s * .118, .358, .147], [-.10, s * .10, 0]),
+              part('box', c['red'], [.018, .150, .034], [s * .162, .425, .134], [-.10, s * .10, 0]), part('ball', tunic, [.094, .080, .098], [s * .245, .462, 0]), part('cyl', tunic, [.080, .100, .086], [s * .272, .395, 0], [0, 0, s * .24])]
+    n = 9
+    for i in range(n):
+        a = -2.6 + 5.2 * i / (n - 1); t.append(part('box', c['linen'], [.092, .130, .020], [math.sin(a) * .178, .030, math.cos(a) * .142], [-.14 * math.cos(a), a, 0])); t.append(part('box', c['red'], [.094, .022, .024], [math.sin(a) * .184, -.034, math.cos(a) * .150], [-.14 * math.cos(a), a, 0]))
+    t += [part('frus', tunic, [.222, .200, .182], [0, -.085, 0]), part('cyl', c['red'], [.216, .016, .177], [0, -.180, 0])]
+    paint = {'cloth': tunic, 'legs': skin, 'vest': c['linen'], 'belt': c['red'], 'boots': c['sole'], 'eyes': c['void'], 'marks': c['bronze'], 'skin': skin}
+    return {'label': 'Bastion hoplite', 'scale': 1.0, 'squad': ['dropnaut'], 'whole': True, 'paint': paint, 'heads': [h], 'torso': t, 'leg': bare_leg(skin, True)}
+
+def lakedaimonian(skin, hair):
+    """After the Lacedaemonian hoplite: a plain bronze cap and a crimson robe, here with one black Bastion shoulder plate."""
+    c = MILITIA
+    h = [part('ball', skin, [.112, .136, .124], [0, .660, .004]), part('cyl', skin, [.062, .09, .062], [0, .545, 0]), part('box', skin, [.026, .046, .030], [0, .655, .126]), part('ball', hair, [.126, .120, .110], [0, .668, -.038]),
+         part('cyl', c['shine'], [.150, .026, .160], [0, .724, -.006]), part('cyl', c['bronze'], [.142, .060, .152], [0, .760, -.008]), part('ball', c['bronze'], [.141, .165, .151], [0, .785, -.008]), part('cone', c['bronze'], [.098, .120, .104], [0, .950, -.010])]
+    h.append(part('box', skin, [.150, .056, .040], [0, .686, .138]))                             # over the visor every body has
+    for s in (-1, 1): h += [part('box', '#f2ede2', [.034, .015, .008], [s * .040, .688, .158]), part('box', c['void'], [.014, .015, .010], [s * .038, .688, .160]), part('box', hair, [.042, .011, .014], [s * .041, .707, .156], [0, 0, s * -.12])]
+    h += [part('ball', hair, [.082, .066, .062], [0, .580, .070]), part('box', hair, [.066, .018, .022], [0, .618, .122])] + [part('box', hair, [.024, .170, .030], [s * .114, .590, .010 - .03 * s]) for s in (-1, 1)] + [part('box', hair, [.150, .160, .030], [0, .575, -.120])]
+    t = [part('cyl', skin, [.192, .240, .134], [0, .375, 0]), part('cyl', c['red'], [.180, .200, .134], [0, .185, 0]), part('cyl', c['iron'], [.186, .040, .140], [0, .088, 0]), part('box', c['shine'], [.056, .052, .020], [0, .088, .142]), part('gem', c['glow'], [.014, .014, .010], [0, .088, .156], glow=True)]
+    t += [part('ball', skin, [.098, .070, .046], [s * .090, .405, .104]) for s in (-1, 1)] + [part('ball', skin, [.090, .084, .096], [-.246, .462, 0])]
+    # the robe: over the left shoulder, across the chest and back, gathered at the belt
+    t += [part('box', c['red'], [.205, .300, .034], [.072, .345, .130], [-.05, .06, -.42]), part('box', c['red2'], [.060, .300, .038], [.020, .330, .140], [-.05, 0, -.42]), part('box', c['red'], [.215, .310, .034], [.066, .345, -.128], [.05, -.06, -.42]),
+          part('box', c['red'], [.150, .038, .275], [.150, .505, 0], [0, 0, -.22]), part('box', c['shine'], [.016, .330, .040], [-.040, .310, .134], [-.05, 0, -.42]),
+          # one black plate with the ship's red light, so nobody forgets whose colony this is
+          part('ball', c['iron'], [.106, .090, .108], [.256, .478, 0]), part('cyl', c['bronze'], [.110, .018, .110], [.262, .436, 0], [0, 0, .30]), part('cyl', c['iron'], [.092, .052, .094], [.278, .392, 0], [0, 0, .22]), part('box', c['glow'], [.012, .060, .012], [.352, .470, .030], glow=True),
+          part('box', c['sole'], [.026, .470, .016], [-.010, .310, .160], [-.02, 0, .62]), part('box', c['iron'], [.044, .300, .060], [-.215, -.030, .020], [.35, 0, -.12]), part('box', c['bronze'], [.050, .024, .100], [-.205, .120, -.032], [.35, 0, -.12])]
+    n = 10
+    for i in range(n):
+        a = -PI + 2 * PI * i / n; long = (.300 if i % 2 else .285); t.append(part('box', c['red2'] if i % 2 else c['red'], [.124, long, .026], [math.sin(a) * .190, .070 - long / 2, math.cos(a) * .156], [-.16 * math.cos(a), a, 0]))
+    paint = {'cloth': skin, 'legs': skin, 'vest': skin, 'belt': c['iron'], 'boots': c['sole'], 'eyes': skin, 'marks': c['bronze'], 'skin': skin}
+    return {'label': 'Bastion militia', 'scale': 1.0, 'squad': ['dropnaut'], 'whole': True, 'paint': paint, 'heads': [h], 'torso': t, 'leg': bare_leg(skin, False)}
+
+SKINS = ('#d9a47c', '#a86f48', '#6e452c')
+GROUND = {'militia_1': hoplite(SKINS[0], '#2d5a86'), 'militia_2': lakedaimonian(SKINS[1], '#2a1c14'), 'militia_3': hoplite(SKINS[2], '#741014'), 'militia_4': lakedaimonian(SKINS[0], '#4a2f1c')}
+
+# ---------------------------------------------------------------- citizens: no armour, only robes
+WHITE, GOLD, SANDAL = '#ece6d8', '#c8983a', '#5a3a22'
+
+def robe_leg(skin, cloth, trim, long):
+    """The skirt is split between the legs, so it moves with every step."""
+    end = -.70 if long else -.50
+    return [part('frus', cloth, [.128, -end - .02, .135], [0, end / 2 - .02, 0]), part('cyl', trim, [.131, .022, .138], [0, end - .005, 0]), part('cyl', skin, [.056, .34, .062], [0, -.60, 0]),
+            part('box', skin, [.092, .046, .200], [0, -.770, .040]), part('box', SANDAL, [.108, .032, .232], [0, -.804, .040]), part('box', SANDAL, [.108, .056, .026], [0, -.766, .078])] + ([] if long else [part('cyl', SANDAL, [.062, .016, .068], [0, y, 0]) for y in (-.62, -.70)])
+
+def face(skin, hair, female):
+    h = [part('ball', skin, [.112, .136, .124], [0, .660, .004]), part('cyl', skin, [.056, .10, .056], [0, .545, 0]), part('box', skin, [.150, .080, .040], [0, .684, .138]), part('box', skin, [.024, .042, .024], [0, .655, .160]), part('ball', hair, [.128, .112, .122], [0, .732, -.030])]
+    for s in (-1, 1): h += [part('box', '#2a1c16', [.026, .015, .010], [s * .040, .690, .156]), part('box', hair, [.040, .010, .012], [s * .040, .710, .156], [0, 0, s * -.10])]
+    if female: h += [part('ball', hair, [.074, .068, .076], [0, .804, -.112]), part('cyl', GOLD, [.131, .020, .130], [0, .756, -.022], [-.18, 0, 0]), part('ball', hair, [.118, .110, .076], [0, .660, -.066])] + [part('ball', hair, [.030, .066, .046], [s * .110, .672, .040]) for s in (-1, 1)] + [part('ball', GOLD, [.014, .020, .014], [s * .116, .612, .020]) for s in (-1, 1)]
+    else: h += [part('box', hair, [.180, .032, .050], [0, .756, .108]), part('ball', hair, [.112, .100, .066], [0, .665, -.072])]
+    return h
+
+def citizen(skin, hair, wrap, female=False, beard=False):
+    """The body underneath is a block 44 cm wide and 30 deep from the waist to the armpits, so the cloth goes round that."""
+    h = face(skin, hair, female)
+    if beard: h += [part('ball', hair, [.080, .062, .060], [0, .588, .074]), part('box', hair, [.062, .014, .020], [0, .632, .140])]
+    if female:   # a long gown, wide gold belt, embroidered collar and shoulders, and a light mantle
+        t = [part('frus', WHITE, [.262, .30, .215], [0, -.030, 0]), part('frus', WHITE, [.280, .34, .240], [0, -.330, 0]), part('box', GOLD, [.400, .085, .300], [0, .130, 0]), part('box', '#8a6118', [.406, .018, .306], [0, .130, 0]), part('ball', '#8a6118', [.030, .034, .014], [0, .130, .156]),
+             part('box', GOLD, [.250, .030, .310], [0, .478, 0]), part('box', GOLD, [.085, .110, .020], [0, .418, .152]), part('box', '#8a6118', [.030, .080, .024], [0, .422, .154]),
+             part('box', wrap, [.105, .46, .030], [-.155, .290, .160], [0, 0, .05]), part('box', wrap, [.440, .540, .028], [0, .215, -.168], [.04, 0, 0]), part('box', GOLD, [.444, .022, .032], [0, -.050, -.180], [.04, 0, 0]), part('box', wrap, [.115, .045, .330], [-.160, .500, 0], [0, 0, .10]), part('box', GOLD, [.012, .46, .034], [-.098, .290, .161], [0, 0, .05])]
+        for s in (-1, 1): t += [part('ball', WHITE, [.106, .094, .112], [s * .240, .470, .010]), part('cyl', GOLD, [.092, .024, .096], [s * .262, .392, 0], [0, 0, s * .25]), part('box', '#d5cdbb', [.016, .270, .012], [s * .075, -.045, .212], [-.16, 0, 0]), part('box', '#d5cdbb', [.012, .200, .010], [s * .060, .290, .152], [0, 0, s * -.10])]
+    else:        # a tunic with gold hems, and a cloak over the left shoulder, across the chest and down to the hip
+        t = [part('box', WHITE, [.452, .335, .312], [0, .322, .010]), part('frus', WHITE, [.250, .24, .205], [0, -.020, 0]), part('cyl', GOLD, [.206, .060, .160], [0, .110, 0]), part('box', GOLD, [.220, .020, .306], [0, .484, 0]),
+             part('box', wrap, [.250, .470, .034], [.075, .325, .163], [0, 0, -.56]), part('box', wrap, [.250, .470, .034], [.075, .325, -.163], [0, 0, -.56]), part('box', wrap, [.200, .040, .350], [.165, .505, 0], [0, 0, -.16]), part('box', GOLD, [.018, .470, .040], [-.027, .389, .164], [0, 0, -.56]),
+             part('box', wrap, [.380, .310, .034], [-.060, .030, .196], [-.14, 0, -.34]), part('box', GOLD, [.380, .022, .040], [-.112, -.112, .216], [-.14, 0, -.34]), part('box', wrap, [.430, .460, .034], [.010, .020, -.200], [.12, 0, .06]), part('box', GOLD, [.430, .022, .040], [-.004, -.206, -.228], [.12, 0, .06]), part('box', wrap, [.034, .400, .330], [-.236, .010, 0], [0, 0, -.10]), part('ball', GOLD, [.032, .032, .022], [.180, .470, .176])]
+        for s in (-1, 1): t += [part('ball', WHITE, [.112, .100, .118], [s * .242, .470, .012]), part('cyl', WHITE, [.092, .080, .096], [s * .268, .394, 0], [0, 0, s * .24]), part('cyl', GOLD, [.096, .018, .100], [s * .278, .352, 0], [0, 0, s * .24])]
+    paint = {'cloth': WHITE if female else skin, 'legs': WHITE if female else skin, 'vest': WHITE, 'belt': GOLD, 'boots': SANDAL, 'eyes': skin, 'marks': WHITE, 'skin': skin}
+    return {'label': 'Bastion citizen', 'scale': .97 if female else 1.0, 'squad': ['dropnaut'], 'whole': True, 'paint': paint, 'heads': [h], 'torso': t, 'leg': robe_leg(skin, WHITE, GOLD, female)}
+
+CITIZENS = {'citizen_m1': citizen(SKINS[0], '#4a2f1c', '#8f1a22'), 'citizen_m2': citizen(SKINS[1], '#1d1410', '#27507c', beard=True), 'citizen_m3': citizen(SKINS[2], '#120d0b', '#8a6a1e'), 'citizen_m4': citizen(SKINS[0], '#a9a39a', '#5b2a52', beard=True),
+            'citizen_f1': citizen(SKINS[0], '#5a3218', '#d9c48e', True), 'citizen_f2': citizen(SKINS[1], '#1d1410', '#8f1a22', True), 'citizen_f3': citizen(SKINS[2], '#120d0b', '#3f7fa6', True), 'citizen_f4': citizen(SKINS[0], '#b98a3e', '#7d8f4e', True)}
+
 def check(name, o):
     parts = o['heads'][0] + o['torso'] + o['leg']; colours = {p['color'] + ('*' if p.get('glow') else '') for p in parts}
     assert len(parts) <= 90 and len(colours) <= 16, (name, len(parts), len(colours))
@@ -220,6 +310,7 @@ if __name__ == '__main__':
     extra = {'trooperF': trooper(True), 'leader_saturocat': leader('Drop Leader: Saturocat', dict(HEROINE), True),
              'leader_spartan_m': leader('Spartan Leader', dict(SPARTAN)), 'leader_spartan_f': leader('Spartan Leader (female)', dict(SPARTAN_F), True)}
     for key, (name, c) in LEADERS.items(): extra['leader_' + key] = leader('Drop Leader: ' + name, dict(c))
+    extra.update(GROUND); extra.update(CITIZENS)
     base = trooper(False); check('trooper', base)
     for k, o in extra.items(): check(k, o)
     j = lambda o: json.dumps(o, indent=1) + '\n'
