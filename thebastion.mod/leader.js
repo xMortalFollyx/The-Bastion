@@ -1,7 +1,7 @@
 // Armour by person. The game deals squad outfits out at random, so this checks every Dropnaut: Drop Leaders always wear
 // their own suit, everyone else in the squad the Bastion helmet, and male and female each have their own cut. A
-// colony's Ground Forces, patrols and guards are hoplites in lighter kit, and citizens wear robes.
-import { groundForce, isFemale, leaderStyle, militiaStyle, townStyle } from './people.js';
+// colony's Ground Forces are hoplites in lighter kit, and citizens wear robes. Patrols and guards keep the game's armour.
+import { FOLLY, groundForce, hash, isFemale, leaderStyle, militiaStyle, townStyle } from './people.js';
 
 // Arms only move once the game's combat module has loaded. A body built before that has its arms fixed in one
 // pose, and the game keeps such a body for everyone who looks the same. So never build one early, and if any
@@ -52,7 +52,10 @@ export async function bastionArmour(api) {
   // A reload starts this file again: the older copy must stop, or the two would undo each other.
   const turn = globalThis.__bastionArmour = {};
   const { outfits } = await (await fetch(api.url + 'leader.json')).json();
-  api.patchTable({ table: 'OUTFITS', add: outfits });
+  // One at a time: the game refuses a whole batch if one outfit breaks a rule (such as more than 16 colours).
+  for (const [key, row] of Object.entries(outfits)) {
+    try { api.patchTable({ table: 'OUTFITS', add: { [key]: row } }); } catch (error) { api.warn('armour: ' + (error?.message || error)); }
+  }
 
   // The game deals one of the squad's outfits to anybody who looks like a Dropnaut, by a sum over their features. Put the
   // Bastion suits where that sum never lands by chance, and leave its normal range empty, which means the game's own
@@ -70,12 +73,50 @@ export async function bastionArmour(api) {
   if (others.length) for (let i = 0; i < 7 * FIRST; i++) deck[i] = others[i % others.length];
   dealt.dropnaut = deck;
 
-  const suitFor = u => api.id + ':' + (groundForce(u) ? militiaStyle(u) : !team.has(u) ? townStyle(u) : u.role === 'leader' ? 'leader_' + leaderStyle(u) : isFemale(u) ? 'trooperF' : 'trooper');
+  const suitFor = u => api.id + ':' + (u === guest ? 'citizen_folly' : groundForce(u) ? militiaStyle(u) : !team.has(u) ? townStyle(u) : u.role === 'leader' ? 'leader_' + leaderStyle(u) : isFemale(u) ? 'trooperF' : 'trooper');
   let team = new Set();                        // the player's own squad, by the last look at it
+
+  // An easter egg: one grown colonist in each of the player's colonies is the author of this mod, in cap and hoodie.
+  // The same colonist each visit where the game allows it. When somebody from the squad walks up they say thanks, once per
+  // site, and after that one of the author's own recordings (sfx/voice/folly) at a time, all of them before any repeats.
+  let guest = null, home = null;
+  const thanked = new Set(), GAP = 30, LINES = [
+    ['what_am_i_doing_here', 'What am I doing here?'],
+    ['wrong_era', 'I\'m in the wrong era!'],
+    ['my_timeline', 'Can you get me back to my timeline?'],
+    ['ordering_food', 'Man, ordering food around here is a little odd.']];
+  let left = [], quiet = 0;
+  const here = u => u && !u.dead && !u.removed && u.side === 'friendly' && u.colonist && !u.kid && !u.isVehicle && u.look && u.body?.legL;
+  function welcome(world) {
+    const site = world.site?.id ?? null;
+    if (home !== site) { home = site; guest = null; quiet = 0; }
+    const now = world.time || 0;
+    if (quiet > now + GAP) quiet = 0;                  // another campaign, with an earlier clock
+    if (!guest || !(world.units || []).includes(guest)) {
+      const all = (world.units || []).filter(u => here(u) && !u.promoted && !team.has(u));
+      guest = all.find(u => u.name === FOLLY) || all.sort((a, b) => hash(a.cid ?? a.name) - hash(b.cid ?? b.name))[0] || null;
+      if (guest) { Object.assign(guest, { name: FOLLY, ident: null, _keepName: true, noBaton: true }); if (/^f/.test(guest.voice || '')) guest.voice = 'm2'; }
+    }
+    if (!guest || guest.dead || guest.downed || guest.indoors || !guest.pos || now < quiet) return;
+    for (const u of team) if (u?.pos && !u.dead && !u.away && Math.hypot(u.pos.x - guest.pos.x, u.pos.z - guest.pos.z) < 5) {
+      const first = !thanked.has(site);
+      quiet = now + (first ? 10 : GAP);
+      if (first) {
+        thanked.add(site);
+        world.alert?.(FOLLY + ': Thank you for installing The Bastion. Hold the line!', 'info', 7);
+        return;
+      }
+      if (!left.length) left = [...LINES];
+      const [clip, words] = left.shift();
+      api.playSound?.('thebastion_folly_' + clip, { vol: 1, x: guest.pos.x, z: guest.pos.z });
+      world.alert?.(FOLLY + ': ' + words, 'info', 5);
+      return;
+    }
+  }
   function dress(u, world) {
     const l = u?.look;
     if (!l || u.side !== 'friendly' || (team.has(u) && l.kind !== 'dropnaut')) return;
-    const head = heads[suitFor(u)];
+    const head = heads[suitFor(u)] || (u === guest && heads[api.id + ':' + townStyle(u)]);
     if (!head || (l.head === head && l.kind === 'dropnaut')) return;
     u.look = { ...l, kind: 'dropnaut', skin: 0, hair: 0, cloth: 0, tint: 0, head };
     if (!u.body || !u.mesh) return;
@@ -89,6 +130,7 @@ export async function bastionArmour(api) {
     if (globalThis.__bastionArmour !== turn || !movingArms(game)) return;
     if (!world) return;
     team = new Set(world.squad || []);
+    try { welcome(world); } catch { guest = null; }     // never let the easter egg stop the armour
     for (const u of team) dress(u, world);
     // A town can have a hundred people: a few at a time
     let few = 12;

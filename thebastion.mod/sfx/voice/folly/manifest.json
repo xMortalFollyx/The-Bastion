@@ -1,0 +1,18 @@
+{
+ "thebastion_folly_what_am_i_doing_here": {
+  "file": "what_am_i_doing_here.mp3",
+  "vol": 1.15, "rate": [1, 1]
+ },
+ "thebastion_folly_wrong_era": {
+  "file": "wrong_era.mp3",
+  "vol": 1.15, "rate": [1, 1]
+ },
+ "thebastion_folly_my_timeline": {
+  "file": "my_timeline.mp3",
+  "vol": 1.15, "rate": [1, 1]
+ },
+ "thebastion_folly_ordering_food": {
+  "file": "ordering_food.mp3",
+  "vol": 1.15, "rate": [1, 1]
+ }
+}

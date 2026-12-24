@@ -23,9 +23,22 @@ equipment, classes, health and prices are the base game's own.
   round shield, charge enemies within 26 metres (9 when told to hold), and take half damage from the front while the
   shield is up. Any gun you issue replaces the spear, and the shield goes on the back.
 - **Citizens wear robes:** white tunics and gowns with gold hems and coloured cloaks. Friendly patrols, guards and rescued
-  aircrew wear the hoplites' armour with their own guns.
+  aircrew wear the base game's armour.
+- **An easter egg:** one colonist in each of your colonies wears a black cap and hoodie instead of a robe. That is MortalFollyGaming,
+  who made this mod. Walk one of your squad up to say hello, and stay a while to hear their troubles. They are only an easter egg, and not the Drop Leader MortalFolly,
+  who is a separate character with gold-bronze armour.
 - **The Kite is a trireme:** timber hull, bronze ram, painted eyes, white sail and three banks of oars that row in flight. Two
-  30 mm cannons hang under the bow and three jets burn at the stern.
+  ballistas hang under the bow and three jets burn at the stern.
+- **Every other aircraft is a Greek ship too:** the gunship is a war galley with fighting towers, the bomber a siege galley of two
+  hulls, the cargo shuttle a round merchant ship, the Mule a great grain ship, the tiltrotor a black hospital ship under windmill
+  sails, the Kestrel Light a small bireme, the K1LL Murda a scout with a rotor of red sails and the Opossum an open troop galley.
+  They fly and cost the same as the originals.
+- **Ships shoot arrows and drop Greek fire:** their guns are glowing space ballistas that turn to the target and loose
+  bronze-headed arrows with a streak of blue light. Some stand in the ground for a moment. The bomber drops orbs of Greek fire, or, with a cluster load, roped stones with fire pots.
+  Ship guns fire at half the base game's rate, with the same damage per shot. Bombs and sounds are unchanged.
+- **Your vehicles are Spartan war machines:** a tank with a helmet for a turret, a troop carrier under a roof of shields, a chariot
+  buggy, a hover-sled that is a small galley, and six more. They drive, fight and cost the same as the originals. Vehicle
+  paint schemes do not show on them.
 - **Drop pods** are giant Spartan helmets; supply and escape pods match. The colony ambulance is a hooded wagon.
 - **Voices:** heroic voices for all four male and all four female voices: deeper, stronger, with a short bronze-hall echo. The Kestrel's pilot and the strike pilots are Spartans too, over a helmet radio.
 - **Music:** 16 original pieces and 6 short cues for lyre, aulos, war horns, men's choir, war drums and shields, in Greek
@@ -44,7 +57,8 @@ equipment, classes, health and prices are the base game's own.
 | Saturocat | gold, cat ears | pink | white and pink |
 | Spartan Leader | steel, gold laurel | crimson | crimson |
 
-Enemies, the walk-on crowds of the big towns, the crew aboard the ship and other vehicles keep the base game's look.
+Enemies, the crowds in towns that are not yours, the crew aboard the ship, most wrecks and civilian vehicles keep the base game's look.
+In some space scenes your own aircraft do too.
 
 In co-op, everyone should have the same version of the mod, because the spatha and the spear change combat.
 
@@ -81,6 +95,7 @@ may use, change and share them, as long as you share your version under the same
 **Not covered by the GPL:**
 
 - The files in `sfx/voice/spartans` and `sfx/voice/pilots`. They are the game's own recordings, reprocessed, and belong to KAL Foundry.
+- The recordings in `sfx/voice/folly`, which are the voice of xMortalFollyx and belong to them.
 - The Bastion and MortalFolly names, logos and character art and the portraits made from them, which belong
   to xMortalFollyx.
 

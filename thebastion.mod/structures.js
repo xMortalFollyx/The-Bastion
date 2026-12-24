@@ -4,6 +4,7 @@
 // work stay exactly where the game expects them. Its surfaces are repainted, and the architecture is then set out from its
 // own layout: tiled gables with pediments on the roofs, columns where posts stood, pilasters that keep clear of doors and
 // windows, bronze cornices, and shields.
+import { healer } from './medic.js';
 import { AS_ONE, LOOSE, NAMES, SMALL } from './structure-list.js';
 
 const S = 256, TAU = Math.PI * 2, HALF = Math.PI / 2;
@@ -46,7 +47,7 @@ const PAINT = {
   timber: () => sheet((g, r) => { g.fillStyle = '#5d3d24'; g.fillRect(0, 0, S, S); for (let j = 0; j < 8; j++) { g.fillStyle = hex([104, 68, 40], .8 + r() * .35); g.fillRect(0, j * 32 + 1.5, S, 29); for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(30,14,4,.18)'; g.fillRect(r() * S, j * 32 + 3 + r() * 24, 30 + r() * 90, 1.6); } } }, 10),
   clay: () => sheet(g => { g.fillStyle = '#a9552f'; g.fillRect(0, 0, S, S); g.fillStyle = '#1e1613'; g.fillRect(0, 74, S, 12); g.fillRect(0, 150, S, 7); for (let x = 0; x < S; x += 32) { g.fillRect(x + 6, 100, 5, 38); g.fillRect(x + 6, 100, 22, 5); g.fillRect(x + 23, 100, 5, 24); g.fillRect(x + 14, 119, 14, 5); } }, 9),
   canvas: () => sheet((g, r) => { g.fillStyle = '#e9e1cd'; g.fillRect(0, 0, S, S); for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(${r() < .5 ? '120,96,60' : '255,255,255'},.06)`; g.fillRect(r() * S, 0, 3 + r() * 14, S); } }, 9),
-  cross: () => sheet(g => { g.fillStyle = '#e9e1cd'; g.fillRect(0, 0, S, S); g.strokeStyle = '#c08c34'; g.lineWidth = 9; g.beginPath(); g.arc(128, 128, 108, 0, TAU); g.stroke(); g.fillStyle = '#a3161b'; g.fillRect(100, 48, 56, 160); g.fillRect(48, 100, 160, 56); }, 7),
+  medical: () => sheet(g => healer(g), 5),
   ember: () => sheet(g => { g.fillStyle = '#ff4a26'; g.fillRect(0, 0, S, S); }, 0),
   black: () => sheet(g => { g.fillStyle = '#0c0d11'; g.fillRect(0, 0, S, S); }, 3),
   door: () => sheet(g => {
@@ -97,7 +98,14 @@ const ODD = [
   [/^fobTent$/, { wall: 'cloth', roof: 'cloth', gable: 'cloth', net: 'stripes' }], [/Drum|Crate|^cacheContainer$|^fobContainer$|CargoNet/, { side: 'plate', wall: 'plate', front: 'plate', panel: 'plate', top: 'plate', roof: 'plate', lid: 'plate', end: 'plate' }],
   [/^colony(Park|QuietGarden|TeaGarden|Plaza)$/, { crown: null, bed: null }], [/^colonyGovOffice$/, { band: 'pavers' }], [/^colonyWaterReclaim$/, { htank: 'plate' }], [/^siteHermitShack$/, { corr: 'marble' }],
 ];
+// The game marks its medical buildings with a red cross, which the law protects: they carry the Bastion's own sign instead.
+const CARE = /Med|Clinic|Hospital|Casualty|Triage|^dropPod$/, CROSS = /^(cross|med)$/, STAMPS = { fobMedTent: { crate: [78, 60, 100] } };
+function stampOn(t, x0, y0, size) { // a surface keeps its own copy of its picture while it is drawn, so go through that
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'); healer(g, 0, 0, size); const d = g.getImageData(0, 0, size, size).data;
+  t.pixels((x, y, old) => { const u = x - x0, v = y - y0; if (u < 0 || v < 0 || u >= size || v >= size) return old; const i = (v * size + u) * 4; return [d[i], d[i + 1], d[i + 2]]; });
+}
 function surfaceFor(name, military, id) {
+  if (CROSS.test(name) && CARE.test(id)) return 'medical';
   for (const [test, to, rest] of ODD) if (test.test(id)) { if (name in to) return to[name]; if (rest && !KEEP.test(name)) return rest; }
   if (KEEP.test(name)) return null;
   for (const [test, to] of RULES) if (test.test(name)) return to === 'wall' ? military ? 'basalt' : 'marble' : to;
@@ -314,15 +322,15 @@ const NEW = {
       for (const x of [-2.3, -.6, 1.15]) P.box(t('bronze'), .07, .58, .10, x, 1.08, s * .92, { rx: s * .16, center: true });
       b.disc(-1.45, 1.13, s * .97, .20, s > 0 ? 0 : Math.PI); b.disc(.28, 1.13, s * .97, .20, s > 0 ? 0 : Math.PI);
     }
-    // The hood: canvas over bronze hoops, a cross on each side and one on top
+    // The hood: canvas over bronze hoops, the healer's sign on each side and on top
     const R = .93, y0 = 1.36, n = 8, x0 = -2.42, x1 = .92, w = 2 * R * Math.tan(Math.PI / n / 2) * 1.03;
     for (let i = 0; i < n; i++) {
       const a = Math.PI * (i + .5) / n - HALF, y = y0 + Math.cos(a) * R * 1.12, z = Math.sin(a) * R;
       P.box(t('canvas'), x1 - x0, .05, w * 1.08, (x0 + x1) / 2, y, z, { rx: a, center: true });
       for (const x of [x0 + .03, x0 + .83, x0 + 1.67, x0 + 2.5, x1 - .03]) P.box(t('bronze'), .07, .07, w * 1.16, x, y0 + Math.cos(a) * R * 1.15, Math.sin(a) * R * 1.03, { rx: a, center: true });
     }
-    for (const s of [-1, 1]) P.box(t('cross'), .74, .74, .03, -1.17, 1.78, s * .925, { rx: s * -.30, center: true, uvWhole: true });
-    P.box(t('cross'), .80, .03, .80, -1.17, y0 + R * 1.12 + .055, 0, { center: true, uvWhole: true }); P.box(t('cross'), .03, .72, .72, -2.46, 1.72, 0, { center: true, uvWhole: true, rx: 0 });
+    for (const s of [-1, 1]) P.box(t('medical'), .74, .74, .03, -1.17, 1.78, s * .925, { rx: s * -.30, center: true, uvWhole: true });
+    P.box(t('medical'), .80, .03, .80, -1.17, y0 + R * 1.12 + .055, 0, { center: true, uvWhole: true }); P.box(t('medical'), .03, .72, .72, -2.46, 1.72, 0, { center: true, uvWhole: true, rx: 0 });
     b.box('canvas', -2.44, -2.41, .9, 1.4, -.8, .8); b.box('canvas', -2.44, -2.41, 1.4, 2.0, -.78, .78); b.box('canvas', -2.44, -2.41, 2.0, 2.3, -.5, .5);
     for (const s of [-1, 1]) b.box('cloth', -2.48, -2.44, .86, 2.05, s > 0 ? .46 : -.72, s > 0 ? .72 : -.46);
     b.box('timber', -2.49, -2.30, .40, .47, -.45, .45); for (const z of [-.40, .36]) b.box('iron', -2.40, -2.34, .47, .76, z, z + .05);
@@ -340,6 +348,7 @@ const NEW = {
 };
 const NO_ROOF = /Turret|WaterTower|Sam|Gun|Mortar|at_gun|Pad$|Airbase|Stall|Cart|LeanTo|Tent|HermitShack|SolarField|Solar|Tub|Container$|deepDrill|FarmTunnels|Greenhouse|Generator|Battery|Drum|HabPod|moonHab|Watchtower|Monument|Fence|Lamp|Light|Kiosk|FoodStall|TarpLean|HoloTheatre|ScrapWorks|MotorPool|SalvageDepot|FarmPivot|FarmTerrace|AlgaeFarm|FarmField|GardenBeds|^drop|DropPod/;
 
+export { Builder, PAINT, sheet }; // for vehicles.js
 function architecture(b, id) {
   const { own } = b, 
     // A deck is a roof when no wall stands on it.
@@ -395,7 +404,7 @@ function architecture(b, id) {
 }
 
 function paintOn(P, name, kind, options) {
-  P.tile(name, t => { t._ctx.drawImage(kind === 'flag' ? flag() : kind === 'shield' ? shield() : surface(kind), t.x0, t.y0); if (kind === 'flag' || kind === 'shield' || kind === 'door' || kind === 'plate') t._prop._fix = true; }, options);
+  P.tile(name, t => { t._ctx.drawImage(kind === 'flag' ? flag() : kind === 'shield' || kind === 'hub' ? shield() : surface(kind), t.x0, t.y0); if (kind === 'flag' || kind === 'shield' || kind === 'hub' || kind === 'door' || kind === 'plate' || kind === 'medical') t._prop._fix = true; }, options);
 }
 
 function rebuild(P, original, id, plain) {
@@ -416,7 +425,8 @@ function rebuild(P, original, id, plain) {
         if (same) { alias.set(name, same); return name; }
         paintOn(P, name, kind, options); return name;
       }
-      P.tile(name, t => { draw(t); if (kind === 'tint') tint(t, military); }, options); return name;
+      const stamp = STAMPS[id]?.[name];
+      P.tile(name, t => { draw(t); if (kind === 'tint') tint(t, military); if (stamp) stampOn(t, ...stamp); }, options); return name;
     };
     if (key === 'tiles') return P.tiles;
     if (key === 'add') return (name, geometry, options) => {

@@ -1,48 +1,85 @@
-THE BASTION - A DROPNAUTS MOD
-Hold the line. Even in orbit.
+[h1]THE BASTION[/h1]
+[b]Hold the line. Even in orbit.[/b]
 
-The Bastion turns your squad into spacefaring Spartans. Out of ammunition, they draw a sword and charge. Guns, gear, classes, health and prices stay as the base game made them.
+The Bastion turns your DROPNAUTS squad into spacefaring Spartans. When the ammunition runs out, they draw a sword and charge.
 
-WHAT YOU GET
-- Bastion troopers: the black helmet, red plume and burning eyes, over full space armour with a thruster pack. Male and female troopers each have their own cut.
-- Drop Leaders: Spartan suits nobody else ever wears.
-- Named leaders, each with their own armour and portrait: MortalFolly, Altius, Hesiod, Bexerk, Lord_Zhou, Lazy, Xeno, Yuki and Saturocat.
-- Spartan Leaders, male and female, in steel and crimson.
-- The spatha: a powered sword at every hip. When the magazines run dry, your Dropnauts draw it instead of a pistol and charge.
-- Ground Forces as hoplites. They start with a spear and shield instead of a rifle, and you can still issue them guns.
-- Citizens in white robes and coloured cloaks. Friendly patrols and guards in bronze and linen.
-- The Kite as a trireme with three banks of oars, twin 30 mm cannons under the bow and jets at the stern.
-- Drop pods shaped like giant Spartan helmets, and a hooded wagon for an ambulance.
-- The Kestrel as a black bireme with a bronze ram. Its oars row through the sky and are pulled in when it lands.
-- Your megaship, the Bulwark, as a great war galley: rows of oars, red-roofed towers, a lighthouse, a ram and a curling stern. It grows as you build, and towers and roofs fold away when you look inside.
-- Every structure you can build, in Greco-Roman style: marble walls, columns, red tiled roofs and bronze pediments for the colony, black basalt and shields for the defences.
-- A Bastion interface: basalt and bronze panels, crimson banners and a Greek key.
-- The recruit window shows each Spartan in full armour with the gun you pick.
-- A Bastion title screen, with your leaders on guard as drop pods come down.
-- Heroic male and female voices, and Spartan pilots on the radio.
-- 16 original Greek and Spartan pieces of music, from a quiet lyre at dawn to shield-wall war drums.
+[i]Spartan armour · Greek warships · Marble colonies · Heroic voices · 16 original pieces of music[/i]
 
-HOW TO INSTALL
-1. Subscribe, then open Main menu > Mods.
-2. Turn off DropKnights and Imperial Dominion. They change the same things.
-3. Turn on The Bastion and allow Run code.
-4. Press Reload mods. Restart the game for the full experience.
+[hr][/hr]
+[h2]New since version 1.6[/h2]
+[list]
+[*][b]A Greek fleet.[/b] Every aircraft you fly is now a Greek ship, with rams, sails and painted eyes.
+[*][b]Space ballistas and Greek fire.[/b] Your ships shoot glowing arrows and drop burning orbs.
+[*][b]Spartan war machines.[/b] Ten new vehicles in black iron, bronze and crimson.
+[*][b]A lost colonist.[/b] Someone in your colonies did not get the memo about the robes, and has a few questions.
+[/list]
 
-GOOD TO KNOW
-- Leader names appear in campaigns you start with the mod on.
-- Rename a leader to a name on the list and they put on that armour.
-- Your own orders always come before a charge, and nobody charges on hold fire.
-- Enemies, the walk-on crowds of the big towns, the crew aboard the ship and other vehicles keep their normal look.
-- In co-op, everyone should have the same version of the mod.
+[hr][/hr]
+[h2]Your Spartans[/h2]
+[list]
+[*][b]Bastion troopers:[/b] black helmet, red plume and burning eyes, over full space armour with a thruster pack. Male and female troopers each have their own cut.
+[*][b]The spatha:[/b] a powered sword at every hip. When the magazines run dry, your Dropnauts draw it instead of a pistol and charge.
+[*][b]Nine named leaders,[/b] each with their own armour and portrait: MortalFolly, Altius, Hesiod, Bexerk, Lord_Zhou, Lazy, Xeno, Yuki and Saturocat.
+[*][b]Spartan Leaders,[/b] male and female, in steel and crimson.
+[*][b]Ground Forces as hoplites:[/b] they start with a spear and shield instead of a rifle. You can still issue them guns.
+[/list]
 
-VERSION
-The version is on the title screen, and CHANGELOG.md in the mod lists what changed in each update.
+[h2]Your ships[/h2]
+[list]
+[*][b]The Bulwark:[/b] your megaship is a great war galley with rows of oars, red-roofed towers, a lighthouse and a ram. It grows as you build.
+[*][b]The Kestrel and the Kite:[/b] a black bireme and a trireme that row through the sky.
+[*][b]Eight more aircraft:[/b] a towered gunship galley, a twin-hulled bomber, a merchant ship, a black and crimson hospital ship under windmill sails and more.
+[*][b]Weapons:[/b] ballistas that shoot glowing arrows, orbs of Greek fire, and roped stones with fire pots.
+[*][b]Drop pods[/b] shaped like giant Spartan helmets.
+[/list]
 
-SOURCE CODE AND LICENCE
-https://github.com/xMortalFollyx/The-Bastion
-Code, models and music: GNU General Public License v3.0. The voices are the game's own recordings, reprocessed, and belong to KAL Foundry. The Bastion and MortalFolly logos and characters belong to xMortalFollyx.
+[h2]Your colonies and vehicles[/h2]
+[list]
+[*][b]Every structure you can build[/b] in Greco-Roman style: marble, columns and red tiled roofs for the colony, black basalt and shields for the defences.
+[*][b]Ten war machines:[/b] a tank with a helmet for a turret, a troop carrier roofed with shields, a chariot buggy, a galley hover-sled and more.
+[*][b]Citizens[/b] in white robes and coloured cloaks.
+[*][b]An easter egg:[/b] look for MortalFollyGaming, a colonist in a black cap and hoodie. They are just for fun, and are not the Drop Leader MortalFolly.
+[/list]
 
-THE BASTION COMMUNITY
-https://thebastion.tv/
+[h2]Look and sound[/h2]
+[list]
+[*][b]Title screen and interface[/b] in basalt, bronze and crimson.
+[*][b]Heroic male and female voices,[/b] and Spartan pilots on the radio.
+[*][b]16 original pieces of music,[/b] from a quiet lyre at dawn to shield-wall war drums.
+[/list]
 
-Unofficial fan mod. DROPNAUTS belongs to KAL Foundry, who did not make or endorse this mod.
+[hr][/hr]
+[h2]What changes in combat[/h2]
+Most of the mod is looks and sound. Your Dropnauts' guns, gear, classes, health and prices stay as the base game made them. These things do change:
+[list]
+[*]Dropnauts who are out of ammunition draw a sword and charge. Your own orders come first, and nobody charges on hold fire.
+[*]Ground Forces fight with spear and shield, and take half damage from the front.
+[*]Ship guns fire [b]half as fast[/b], with the same damage per shot.
+[/list]
+
+[h2]How to install[/h2]
+[olist]
+[*]Subscribe, then open [b]Main menu > Mods[/b].
+[*]Turn off [b]DropKnights[/b] and [b]Imperial Dominion[/b]. They change the same things.
+[*]Turn on [b]The Bastion[/b] and allow [b]Run code[/b].
+[*]Press [b]Reload mods[/b], then restart the game for the full experience.
+[/olist]
+
+[h2]Good to know[/h2]
+[list]
+[*]Leader names appear in campaigns you start with the mod on. In an older save, rename a leader to a name on the list and they put on that armour.
+[*]Enemies, friendly patrols, the crowds in towns that are not yours, the crew aboard the ship, most wrecks and civilian vehicles keep their normal look. In some space scenes your own aircraft do too.
+[*]Vehicle paint schemes do not show on the Bastion vehicles.
+[*][b]Co-op:[/b] everyone should have the same version of the mod.
+[*]Your version is shown on the title screen.
+[/list]
+
+[h2]Source code and licence[/h2]
+[url=https://github.com/xMortalFollyx/The-Bastion]The Bastion on GitHub[/url]
+Code, models and music: GNU General Public License v3.0. The Spartan and pilot voices are the game's own recordings, reprocessed, and belong to KAL Foundry. MortalFollyGaming's voice, and the Bastion and MortalFolly logos and characters, belong to xMortalFollyx.
+
+[h2]The Bastion community[/h2]
+[url=https://thebastion.tv/]thebastion.tv[/url]
+
+[hr][/hr]
+[i]Unofficial fan mod. DROPNAUTS belongs to KAL Foundry, who did not make or endorse this mod.[/i]
